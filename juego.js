@@ -511,6 +511,7 @@ function iniciar(nivel) {
   const validas = new Set(L.palabras.map(p => p.w));
   prog.enc = prog.enc.filter(w => validas.has(w));
   prog.rev = prog.rev.filter(k => L.letraEn.has(k));
+  completarCubiertas();
   guardar();
 
   $('#txtNivel').textContent = L.nivelTxt;
@@ -572,6 +573,16 @@ function celdasEncontradas() {
   return { v, tema };
 }
 function visibles() { const { v } = celdasEncontradas(); L.prog.rev.forEach(k => v.add(k)); return v; }
+// Si todas las casillas de una palabra ya están a la vista (por ejemplo ACA dentro de ACABO), cuenta como encontrada.
+function completarCubiertas() {
+  let v = visibles(), cambio = false, otra = true;
+  while (otra) {
+    otra = false;
+    for (const q of L.palabras) if (!L.prog.enc.includes(q.w) && q.celdas.every(c => v.has(c))) { L.prog.enc.push(q.w); cambio = otra = true; }
+    if (otra) v = visibles();
+  }
+  return cambio;
+}
 
 function actualizarCeldas(nuevas) {
   const { v: enc, tema } = celdasEncontradas(), vis = visibles();
@@ -706,7 +717,7 @@ function comprobar(w) {
   const p = L.palabras.find(q => q.w === w);
   if (p) {
     if (L.prog.enc.includes(w)) { resultado('ya'); aviso('Ya la encontraste'); return; }
-    L.prog.enc.push(w); guardar();
+    L.prog.enc.push(w); completarCubiertas(); guardar();
     resultado('ok'); sonar(p.tema ? 'tema' : 'ok');
     if (w === L.estrella) { aviso('⭐ ¡Encontraste la palabra estrella!'); pintarEstrella(); }
     else if (p.tema) aviso(GLOS.has(w) ? '⭐ ¡Palabra del tema! Mira su significado en 📖' : '⭐ ¡Palabra del tema!');
@@ -753,8 +764,7 @@ $('#btnExtras').onclick = () => {
 // ---------- Ayudas ----------
 function revelar(k) {
   L.prog.rev.push(k);
-  const v = visibles();
-  for (const q of L.palabras) if (!L.prog.enc.includes(q.w) && q.celdas.every(c => v.has(c))) L.prog.enc.push(q.w);
+  completarCubiertas();
   guardar();
   actualizarCeldas([k]);
   revisarFin();
