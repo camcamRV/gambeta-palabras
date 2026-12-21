@@ -460,3 +460,58 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   background: rgba(0,0,0,.3); border: 2px solid rgba(226,184,90,.6); outline: none;
 }
 #modalCuerpo textarea { width: 100%; resize: none; font-size: .7rem; font-family: monospace; margin-bottom: 8px; white-space: pre-wrap; word-break: break-all; }
+
+/* ---------- Revisión para celulares (todas las medidas) ---------- */
+/* Portada: centrada si entra; si no, se desplaza sin cortar arriba ni abajo */
+.portada-centro { min-height: 0; justify-content: flex-start; }
+.portada-centro::before, .portada-centro::after { content: ''; margin: auto 0; }
+.portada-centro > * { flex: none; }
+/* Juego: que la cabecera y la rueda no se aplasten */
+.cabecera, .barra-info, .chip-estrella, .subtitulo, #actual, #zona, .pie { flex: none; }
+.chip-estrella { min-height: 40px; }
+.pill.jugador { min-height: 40px; }
+/* Casillas vacías bien visibles sobre cualquier fondo */
+.celda { background: rgba(255,255,255,.88); border-color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3), inset 0 0 0 1px rgba(29,58,133,.2); }
+/* Botón de palabras extra */
+.extras b { font-family: var(--texto); font-size: .7rem; font-weight: 900; letter-spacing: .5px; }
+/* Diccionario: filtros cómodos de tocar y sin barra gris */
+.dic-filtros { scrollbar-width: none; }
+.dic-filtros::-webkit-scrollbar { display: none; }
+.dic-filtros button { min-height: 40px; }
+.dias span { font-size: .72rem; }
+.modal { padding: 16px; }
+/* El aviso del martillo no tapa las casillas */
+#aviso.abajo { top: auto; bottom: 32%; }
+
+@media (max-height: 740px) {
+  #zona { padding-bottom: 16px; }
+  #actual { height: 46px; }
+  .subtitulo { display: none; }
+  .portada-centro { gap: 8px; }
+  .foto-portada img { height: min(20dvh, 180px); width: min(46vw, 190px); }
+  .placa { padding-top: 26px; }
+}
+@media (max-height: 620px) {
+  #rueda { width: min(58vw, 270px, 30dvh); }
+  .pie { display: none; }
+  .chip-estrella { margin-top: 4px; }
+  .barra-info { padding-top: 2px; }
+  .foto-portada img { height: 15dvh; }
+}
+@media (max-width: 359px) { .chip-estrella .ver { display: none; } }
+
+/* Celular acostado: pedir que lo giren */
+#girar { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  #girar {
+    display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: linear-gradient(#1d3a85, #0a1437); color: #fff; text-align: center; padding: 24px;
+  }
+  #girar .icono { font-size: 3rem; animation: girarCel 1.8s ease-in-out infinite; }
+  #girar p { font-family: var(--titulo); font-weight: 700; font-size: 1.3rem; color: var(--oro2); }
+}
+@keyframes girarCel { 0%, 30% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0); } }
+/* Martillo activo: que el precio siga viéndose */
+.poder.activo .costo { color: #fff; }
+/* Tablet y computadora: sin franja recortada detrás de la cabecera */
+@media (min-width: 560px) { .cabecera { background: none; } }

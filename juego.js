@@ -82,9 +82,9 @@ function pintarGemas(sube) {
 function ganar(n) { S.gemas += n; guardar(); pintarGemas(true); }
 
 let avisoT = null;
-function aviso(t) {
+function aviso(t, abajo) {
   const a = $('#aviso');
-  a.textContent = t; a.classList.add('on');
+  a.textContent = t; a.classList.toggle('abajo', !!abajo); a.classList.add('on');
   clearTimeout(avisoT);
   avisoT = setTimeout(() => a.classList.remove('on'), 1700);
 }
@@ -324,7 +324,7 @@ function pintarEstrella() {
   b.classList.toggle('encontrada', ok);
   b.innerHTML = ok
     ? `⭐ <b>${esc(g.t.toUpperCase())}</b> <span>· ¿Qué tiene que ver?</span>`
-    : `⭐ <b>Palabra estrella</b> <span>· ${w.length} letras · Ver pista</span>`;
+    : `⭐ <b>Palabra estrella</b> <span>· ${w.length} letras<span class="ver"> · Ver pista</span></span>`;
 }
 $('#btnEstrella').onclick = () => {
   sonar('clic');
@@ -785,7 +785,7 @@ $('#btnMartillo').onclick = () => {
   if (S.gemas < E.martillo) { sinGemas(); return; }
   sonar('clic');
   ponerMartillo(true);
-  aviso('Toca la casilla que quieras revelar');
+  aviso('Toca la casilla que quieras revelar', true);
 };
 function usarMartillo(k) {
   if (!martillo || bloqueado || visibles().has(k)) return;

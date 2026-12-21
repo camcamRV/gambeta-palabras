@@ -1,3 +1,4 @@
 node_modules/
 .DS_Store
 abraham-palabras-vista-*.png
+.qa/
