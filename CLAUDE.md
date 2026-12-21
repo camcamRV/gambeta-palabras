@@ -9,6 +9,7 @@ Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol
 - **No usar escudos, logos ni fotos oficiales** de los clubes. El escudo del juego es original (estrella + "A" de Abraham). Los fondos son SVG dibujados en `escena.js`.
 - Sitio 100 % estático: sin backend, sin build. Debe funcionar abriendo `index.html` desde GitHub Pages.
 - El progreso se guarda en `localStorage` (clave `gambeta-palabras-v1`). No cambies esa clave: Abraham perdería su progreso.
+- Para borrar el progreso de **todos** los jugadores (una sola vez, al abrir el juego), cambia la fecha `REINICIO` al principio de `juego.js`. Se usó el 2026-12-20 tras arreglar los niveles que no terminaban. Los nombres de los jugadores se mantienen.
 
 ## Estructura
 

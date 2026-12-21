@@ -33,6 +33,16 @@ const TEMA_PALABRAS = [...new Set([
 
 // ---------- Guardado ----------
 const KEY = 'gambeta-palabras-v1';
+// Reinicio general: al abrir el juego, borra UNA sola vez el progreso de todos los jugadores
+// de ese celular (los nombres de los jugadores se mantienen). Para volver a reiniciar a todos,
+// cambia esta fecha.
+const REINICIO = '2026-12-20';
+try {
+  if (localStorage.getItem('gambeta-reinicio') !== REINICIO) {
+    Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + ':')).forEach(k => localStorage.removeItem(k));
+    localStorage.setItem('gambeta-reinicio', REINICIO);
+  }
+} catch (e) {}
 // Jugadores: el primero usa la clave original (así nadie pierde su progreso); los demás, KEY:id
 const PKEY = 'gambeta-perfiles';
 const PERF = (() => {
