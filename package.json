@@ -1,0 +1,14 @@
+{
+  "name": "abraham-palabras",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego de palabras de fútbol: Boca Juniors, FC Barcelona y la técnica del fútbol.",
+  "scripts": {
+    "diccionario": "node herramientas/preparar-diccionario.js",
+    "niveles": "node herramientas/generar-niveles.js",
+    "servir": "node herramientas/servidor.js"
+  },
+  "devDependencies": {
+    "an-array-of-spanish-words": "^2.0.0"
+  }
+}

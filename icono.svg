@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a85"/><stop offset="1" stop-color="#0b1840"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset="1" stop-color="#c8963a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="0" fill="url(#f)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#o)" stroke-width="14"/>
+  <g font-family="Georgia, serif" font-weight="900" font-size="96" text-anchor="middle">
+    <rect x="106" y="150" width="96" height="96" rx="14" fill="#12245a" stroke="url(#o)" stroke-width="6"/>
+    <rect x="208" y="150" width="96" height="96" rx="14" fill="#12245a" stroke="url(#o)" stroke-width="6"/>
+    <rect x="310" y="150" width="96" height="96" rx="14" fill="#12245a" stroke="url(#o)" stroke-width="6"/>
+    <rect x="208" y="252" width="96" height="96" rx="14" fill="#12245a" stroke="url(#o)" stroke-width="6"/>
+    <text x="154" y="232" fill="#fff">G</text><text x="256" y="232" fill="#f6dc93">O</text><text x="358" y="232" fill="#fff">L</text>
+    <text x="256" y="334" fill="#fff">A</text>
+  </g>
+  <text x="256" y="420" font-family="Georgia, serif" font-weight="900" font-size="44" text-anchor="middle" fill="url(#o)">★ ★ ★</text>
+</svg>

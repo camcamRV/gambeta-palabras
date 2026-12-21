@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1f4d">
+<title>Gambeta de Palabras</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+
+<div id="app">
+  <!-- PORTADA -->
+  <section id="portada" class="pantalla activa">
+    <div class="portada-arriba">
+      <div class="pill"><i class="gema"></i><span class="txt-gemas">0</span></div>
+      <button class="redondo chico" id="btnAjustesPortada" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
+    </div>
+    <div class="portada-centro">
+      <div class="escudo grande"></div>
+      <h1 class="titulo-juego" id="tituloJuego"></h1>
+      <p class="para" id="paraQuien"></p>
+      <button class="btn oro" id="btnJugar">JUGAR</button>
+      <button class="btn" id="btnMapa">Mapa de niveles</button>
+      <button class="btn" id="btnInfinito">Partido infinito ∞</button>
+      <button class="btn" id="btnAlbum">Álbum de datos</button>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section id="mapa" class="pantalla">
+    <header class="barra-simple">
+      <button class="redondo chico" data-ir="portada" aria-label="Volver">‹</button>
+      <h2>Mapa de niveles</h2>
+      <div class="pill"><i class="gema"></i><span class="txt-gemas">0</span></div>
+    </header>
+    <div id="listaMapa" class="desliza"></div>
+  </section>
+
+  <!-- ÁLBUM -->
+  <section id="album" class="pantalla">
+    <header class="barra-simple">
+      <button class="redondo chico" data-ir="portada" aria-label="Volver">‹</button>
+      <h2>Álbum de datos</h2>
+      <span class="hueco"></span>
+    </header>
+    <p class="nota">Completa capítulos para desbloquear sus datos.</p>
+    <div id="listaAlbum" class="desliza"></div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="juego" class="pantalla">
+    <header class="cabecera">
+      <div class="cab-izq">
+        <button class="escudo" id="btnMenu" aria-label="Menú"></button>
+        <div class="cab-pills">
+          <div class="pill"><i class="gema"></i><span class="txt-gemas">0</span></div>
+          <div class="pill chica"><span class="estrella">★</span><span id="txtCopas">0</span></div>
+        </div>
+      </div>
+      <div class="cartel">
+        <div class="cartel-nivel" id="txtNivel">NIVEL 1</div>
+        <div class="cartel-cap" id="txtCapitulo"></div>
+      </div>
+      <button class="redondo" id="btnAjustes" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
+    </header>
+    <div class="subtitulo" id="txtSubtitulo"></div>
+
+    <div id="tablero"><div id="cuadricula"></div></div>
+
+    <div id="actual"></div>
+    <div id="zona">
+      <div class="col">
+        <button class="redondo poder" id="btnMartillo" aria-label="Martillo: revela la casilla que elijas"><i class="ico-martillo"></i><span class="costo"><i class="gema"></i><b id="costoMartillo"></b></span></button>
+        <button class="redondo extras" id="btnExtras" aria-label="Palabras extra"><span class="anillo" id="anilloExtras"></span><b>W</b></button>
+      </div>
+      <div id="rueda">
+        <svg id="lineas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <button id="btnMezclar" aria-label="Mezclar letras"><i class="ico-mezclar"></i></button>
+      </div>
+      <div class="col">
+        <button class="redondo poder" id="btnPista" aria-label="Pista: revela una letra"><i class="ico-bombilla"></i><span class="costo"><i class="gema"></i><b id="costoPista"></b></span></button>
+        <button class="regalo" id="btnRegalo" aria-label="Regalo gratis"><span class="caja">🎁</span><span class="tiempo" id="txtRegalo">00:00</span></button>
+      </div>
+    </div>
+    <footer class="pie" id="txtSaga"></footer>
+  </section>
+
+  <!-- FINAL -->
+  <section id="final" class="pantalla">
+    <div class="portada-centro">
+      <div class="trofeo">🏆</div>
+      <img id="fotoFinal" alt="" hidden>
+      <h1 class="titulo-juego" id="tituloFinal"></h1>
+      <p class="texto-final" id="textoFinal"></p>
+      <p class="firma" id="firmaFinal"></p>
+      <button class="btn oro" id="btnFinalInfinito">Seguir: partido infinito ∞</button>
+      <button class="btn" data-ir="portada">Volver al inicio</button>
+    </div>
+  </section>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="tarjeta">
+    <h2 id="modalTitulo"></h2>
+    <div id="modalCuerpo"></div>
+    <div class="botones" id="modalBotones"></div>
+  </div>
+</div>
+<div id="aviso"></div>
+<canvas id="confeti"></canvas>
+
+<script src="tema.js"></script>
+<script src="motor.js"></script>
+<script src="diccionario.js"></script>
+<script src="niveles.js"></script>
+<script src="escena.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
