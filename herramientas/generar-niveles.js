@@ -56,7 +56,7 @@ TEMA.sagas.forEach((saga, si) => {
       }
       if (!nivel || nivel.grid.length < 3) { avisos.push(`"${semilla}" no da suficientes palabras; se omite`); continue; }
       niveles.push({
-        s: si, k: cap, l: nivel.letras, f: nivel.filas, c: nivel.cols,
+        s: si, k: cap, w: semilla, l: nivel.letras, f: nivel.filas, c: nivel.cols,
         g: nivel.grid,
         // Las palabras del diccionario se aceptan solas; aquí solo van las del tema que no están en él
         x: nivel.extras.filter(w => !DICSET.has(w))

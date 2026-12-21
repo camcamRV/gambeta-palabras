@@ -23,7 +23,7 @@ const TEMA = {
   // Economía: todo se gana jugando, no hay compras
   economia: {
     inicial: 300,
-    pista: 100,          // bombilla: revela una letra al azar
+    pista: 100,          // lamparita: revela una letra al azar
     martillo: 200,       // martillo: revela la letra de la casilla que elijas
     porNivel: 25,        // por completar un nivel por primera vez
     porExtra: 5,         // por cada palabra extra
@@ -35,14 +35,16 @@ const TEMA = {
   },
 
   // Palabras del tema que también pueden aparecer en otros niveles
-  palabrasTema: `GOL GOLES GOLAZO PENAL PENALTI HINCHA HINCHAS CULE BOCA BARCA XENEIZE AZUL ORO GRANA
+  palabrasTema: `GOL GOLES GOLAZO PENAL HINCHA HINCHAS CULE BOCA BARCA XENEIZE AZUL ORO GRANA
     ARCO CAÑO TACO PASE TIRO CRACK DIEZ NUEVE DOCE CANCHA PELOTA BALON CLUB COPA LIGA FINAL
-    ESTADIO TRIBUNA GRADA ARBITRO FALTA ROJA AMARILLA CORNER VOLEA RED AREA PALO BOMBO CANTO`,
+    ESTADIO TRIBUNA POPULAR ARBITRO FALTA ROJA AMARILLA CORNER VOLEA RED AREA PALO BOMBO CANTO`,
 
+  // ilustracion (opcional): imagen para el encabezado de la saga en el mapa
   sagas: [
     {
       nombre: "Boca Juniors • Historia y mística",
       escena: "boca",
+      ilustracion: "ilustraciones/boca-equipo.jpg",
       capitulos: [
         { titulo: "La Ribera", subtitulo: "Fundación y origen (1905)",
           semillas: "BOCA BARCO PUERTO RIBERA BARRIO TANGO GENOVES XENEIZE SUECO BANDERA COLORES FUNDADOR ITALIANO RIACHUELO",
@@ -69,7 +71,7 @@ const TEMA = {
           semillas: "BARCA CULES SUIZO GAMPER SOCIOS ORIGEN ANUNCIO CATALAN PIONEROS CATALUÑA PRIMEROS BARCELONA",
           dato: "El FC Barcelona fue fundado el 29 de noviembre de 1899 por el suizo Joan Gamper, que puso un anuncio en un periódico buscando jugadores." },
         { titulo: "Camp Nou", subtitulo: "La casa culé (1957)",
-          semillas: "GRADA HIMNO GRANATE MOSAICO CANTICO CAMPNOU ORGULLO ENTRADA GRADERIO SEGUIDOR AZULGRANA BLAUGRANA",
+          semillas: "HIMNO GRANATE MOSAICO CANTICO CAMPNOU ORGULLO ENTRADA ALIENTO TRIBUNAS SEGUIDOR AZULGRANA BLAUGRANA",
           dato: "El Camp Nou se inauguró el 24 de septiembre de 1957 y es el estadio más grande de Europa." },
         { titulo: "La Masia", subtitulo: "La cantera azulgrana",
           semillas: "XAVI GAVI ALBA MASIA PUYOL MESSI PEDRI YAMAL PIQUE VALDES CANTERA PROMESA JUVENIL ESCUELA TALENTO INIESTA BUSQUETS",
@@ -85,18 +87,19 @@ const TEMA = {
     {
       nombre: "Fútbol • La técnica",
       escena: "cancha",
+      ilustracion: "ilustraciones/diez.jpg",
       capitulos: [
         { titulo: "La cancha", subtitulo: "Cada rincón del campo",
-          semillas: "ARCO AREA PALO LINEA CESPED CENTRO CORNER CIRCULO BANDERIN PORTERIA TRAVESAÑO VESTUARIO BANQUILLO",
+          semillas: "ARCO AREA PALO REDES BANCO LINEA CESPED CENTRO CORNER CIRCULO BANDERIN TRAVESAÑO VESTUARIO",
           dato: "El arco mide 7,32 metros de ancho y 2,44 metros de alto. El penal se patea desde 11 metros." },
         { titulo: "Las posiciones", subtitulo: "Del arco a la delantera",
-          semillas: "LIBERO PIVOTE ARQUERO PORTERO DEFENSA LATERAL ZAGUERO CENTRAL VOLANTE EXTREMO PUNTERO CAPITAN TITULAR SUPLENTE ENGANCHE DELANTERO",
+          semillas: "LIBERO PIVOTE ARQUERO GOLEADOR DEFENSA LATERAL ZAGUERO CENTRAL VOLANTE EXTREMO PUNTERO CAPITAN TITULAR SUPLENTE ENGANCHE DELANTERO",
           dato: "Cada equipo juega con 11 jugadores: un arquero y diez jugadores de campo." },
         { titulo: "Las jugadas", subtitulo: "Gambeta, caño y golazo",
-          semillas: "TACO CAÑO PARED VOLEA ROSCA TACON RABONA REGATE AMAGUE REMATE GOLAZO CHILENA GAMBETA SOMBRERO CABEZAZO TRALLAZO",
+          semillas: "TACO CAÑO PARED VOLEA ROSCA JUGADA RABONA AMAGUE REMATE GOLAZO CHILENA GAMBETA SOMBRERO CABEZAZO PELOTAZO BICICLETA",
           dato: "La «rabona» es patear la pelota cruzando la pierna por detrás de la pierna de apoyo." },
         { titulo: "El reglamento", subtitulo: "Las reglas del juego",
-          semillas: "ROJA FALTA PENAL ORSAI CAMBIO MINUTO TIEMPO EMPATE LINIER TARJETA ARBITRO SILBATO AMARILLA PRORROGA EXPULSION DESCUENTO",
+          semillas: "ROJA FALTA PENAL ORSAI CAMBIO MINUTO TIEMPO EMPATE LINIER TARJETA ARBITRO SILBATO AMARILLA ALARGUE EXPULSION DESCUENTO",
           dato: "Un partido dura 90 minutos, en dos tiempos de 45. Las tarjetas amarilla y roja se usaron por primera vez en el Mundial de 1970." },
         { titulo: "El partido", subtitulo: "Táctica y emoción",
           semillas: "PASE TIRO BALON PELOTA PARADA CONTRA DESPEJE BOTINES DISPARO ATAJADA PRESION TACTICA ESQUEMA TECNICO CLASICO ESTIRADA",
@@ -106,6 +109,7 @@ const TEMA = {
     {
       nombre: "Ídolos compartidos • Boca y Barça",
       escena: "dorada",
+      ilustracion: "ilustraciones/diego.jpg",
       capitulos: [
         { titulo: "Diego", subtitulo: "De la Ribera al Camp Nou",
           semillas: "DIEZ ZURDO GENIO MAGIA PELUSA ETERNO MEXICO ARMANDO NAPOLES MUNDIAL BARRILETE",

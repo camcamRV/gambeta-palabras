@@ -1,7 +1,7 @@
 # Gambeta de Palabras: instrucciones para Claude Code
 
 Juego de palabras para el navegador (tipo "conecta letras + crucigrama"), hecho especialmente para **Abraham** (sin mencionar cumpleaños: así lo pidieron).
-Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol**. Todo el texto está en español.
+Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol**. Todo el texto está en español con **términos de Latinoamérica** (arco, arquero, cancha, alargue, botines…), no de España.
 
 ## Reglas del proyecto
 
@@ -20,6 +20,9 @@ Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol
 | `motor.js` | Normalización, generador de crucigramas y de niveles (lo usan Node y el navegador) |
 | `diccionario.js` | Unas 25.000 palabras españolas comunes, ordenadas por frecuencia (generado) |
 | `niveles.js` | Unos 250 niveles precalculados con su crucigrama (generado desde `tema.js`) |
+| `glosario.js` | **Diccionario y figuritas**: definición de cada palabra del tema y el dibujo de su figurita. Cada semilla debe tener entrada |
+| `figuritas.js` | Dibuja las figuritas del álbum en SVG (camisetas con nombre y número, íconos) |
+| `ilustraciones/` | Ilustraciones que compartieron (figuritas doradas y encabezados del mapa) |
 | `escena.js` | Fondos ilustrados por saga (`boca`, `barca`, `cancha`, `dorada`) |
 | `juego.js` | Lógica del juego, la interfaz y la economía |
 | `sw.js`, `manifest.webmanifest`, `icono*` | App instalable (PWA) y modo sin conexión |

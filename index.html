@@ -24,14 +24,17 @@
       <button class="redondo chico" id="btnAjustesPortada" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
     </div>
     <div class="portada-centro">
-      <div class="escudo grande"></div>
-      <h1 class="titulo-juego" id="tituloJuego"></h1>
+      <figure class="foto-portada" id="fotoPortada" hidden><img alt="Foto de la dedicatoria"></figure>
+      <div class="marca"><div class="escudo"></div><h1 class="titulo-juego" id="tituloJuego"></h1></div>
       <p class="para" id="paraQuien"></p>
       <button class="btn oro" id="btnJugar">JUGAR</button>
-      <button class="btn" id="btnMapa">Mapa de niveles</button>
-      <button class="btn" id="btnInfinito">Partido infinito ∞</button>
-      <button class="btn" id="btnAlbum">Álbum de datos</button>
-      <button class="btn" id="btnDiccionario">Diccionario 📖</button>
+      <div class="menu-grid">
+        <button class="tile" id="btnFiguritas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M10 4.5l1.2-.3a2 2 0 0 1 2.4 1.4l3.3 12.2a2 2 0 0 1-1.4 2.4l-1.5.4" fill="none"/><circle cx="8.5" cy="11" r="2.4"/></svg><b>Figuritas</b><small id="txtFigus"></small></button>
+        <button class="tile" id="btnMapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none"/><path d="M9 4v14M15 6v14"/></svg><b>Niveles</b><small>Mapa</small></button>
+        <button class="tile" id="btnDiccionario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z" fill="none"/><path d="M12 6v14"/></svg><b>Diccionario</b><small>¿Qué significa?</small></button>
+        <button class="tile" id="btnAlbum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none"/></svg><b>Datos</b><small>Curiosidades</small></button>
+      </div>
+      <button class="btn chico-ancho" id="btnInfinito">Partido infinito ∞</button>
     </div>
   </section>
 
@@ -49,11 +52,22 @@
   <section id="album" class="pantalla">
     <header class="barra-simple">
       <button class="redondo chico" data-ir="portada" aria-label="Volver">‹</button>
-      <h2>Álbum de datos</h2>
+      <h2>Datos curiosos</h2>
       <span class="hueco"></span>
     </header>
     <p class="nota">Completa capítulos para desbloquear sus datos.</p>
     <div id="listaAlbum" class="desliza"></div>
+  </section>
+
+  <!-- FIGURITAS -->
+  <section id="figuritas" class="pantalla">
+    <header class="barra-simple">
+      <button class="redondo chico" data-ir="portada" aria-label="Volver">‹</button>
+      <h2>Figuritas</h2>
+      <div class="pill chica"><span id="txtFigusAlbum">0</span></div>
+    </header>
+    <p class="nota">Cada nivel completado te da una figurita. ¡Llena el álbum!</p>
+    <div id="listaFigus" class="desliza"></div>
   </section>
 
   <!-- DICCIONARIO -->
@@ -140,6 +154,7 @@
 <script src="diccionario.js"></script>
 <script src="niveles.js"></script>
 <script src="glosario.js"></script>
+<script src="figuritas.js"></script>
 <script src="escena.js"></script>
 <script src="juego.js"></script>
 </body>
