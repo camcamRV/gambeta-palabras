@@ -1,6 +1,6 @@
 # Gambeta de Palabras: instrucciones para Claude Code
 
-Juego de palabras para el navegador (tipo "conecta letras + crucigrama"), hecho como regalo de cumpleaños para **Abraham**.
+Juego de palabras para el navegador (tipo "conecta letras + crucigrama"), hecho especialmente para **Abraham** (sin mencionar cumpleaños: así lo pidieron).
 Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol**. Todo el texto está en español.
 
 ## Reglas del proyecto

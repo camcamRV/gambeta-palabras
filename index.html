@@ -31,6 +31,7 @@
       <button class="btn" id="btnMapa">Mapa de niveles</button>
       <button class="btn" id="btnInfinito">Partido infinito ∞</button>
       <button class="btn" id="btnAlbum">Álbum de datos</button>
+      <button class="btn" id="btnDiccionario">Diccionario 📖</button>
     </div>
   </section>
 
@@ -55,6 +56,20 @@
     <div id="listaAlbum" class="desliza"></div>
   </section>
 
+  <!-- DICCIONARIO -->
+  <section id="diccionario" class="pantalla">
+    <header class="barra-simple">
+      <button class="redondo chico" id="btnVolverDic" aria-label="Volver">‹</button>
+      <h2>Diccionario</h2>
+      <span class="hueco"></span>
+    </header>
+    <div class="dic-herramientas">
+      <input id="dicBuscar" type="search" placeholder="Buscar una palabra…" autocomplete="off" aria-label="Buscar una palabra">
+      <div class="dic-filtros" id="dicFiltros"></div>
+    </div>
+    <div id="listaDic" class="desliza"></div>
+  </section>
+
   <!-- JUEGO -->
   <section id="juego" class="pantalla">
     <header class="cabecera">
@@ -69,7 +84,10 @@
         <div class="cartel-nivel" id="txtNivel">NIVEL 1</div>
         <div class="cartel-cap" id="txtCapitulo"></div>
       </div>
-      <button class="redondo" id="btnAjustes" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
+      <div class="cab-der">
+        <button class="redondo" id="btnAjustes" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
+        <button class="redondo chico libro" id="btnLibro" aria-label="Diccionario de este nivel">📖</button>
+      </div>
     </header>
     <div class="subtitulo" id="txtSubtitulo"></div>
 
@@ -121,6 +139,7 @@
 <script src="motor.js"></script>
 <script src="diccionario.js"></script>
 <script src="niveles.js"></script>
+<script src="glosario.js"></script>
 <script src="escena.js"></script>
 <script src="juego.js"></script>
 </body>

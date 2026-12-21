@@ -1,6 +1,6 @@
 # ⚽ Gambeta de Palabras
 
-Un juego de palabras de **Boca Juniors**, el **FC Barcelona** y **fútbol**, hecho como regalo de cumpleaños para Abraham.
+Un juego de palabras de **Boca Juniors**, el **FC Barcelona** y **fútbol**, hecho especialmente para Abraham.
 
 Une las letras de la rueda para formar palabras y completa el crucigrama.
 

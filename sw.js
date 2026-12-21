@@ -1,7 +1,7 @@
 // Permite jugar sin conexión. Primero intenta la red (así siempre se ve la última versión)
 // y, si no hay conexión, usa la copia guardada.
-const CACHE = 'gambeta-v1';
-const ARCHIVOS = ['./', 'index.html', 'estilos.css', 'tema.js', 'motor.js', 'diccionario.js', 'niveles.js',
+const CACHE = 'gambeta-v2';
+const ARCHIVOS = ['./', 'index.html', 'estilos.css', 'tema.js', 'motor.js', 'diccionario.js', 'niveles.js', 'glosario.js',
   'escena.js', 'juego.js', 'manifest.webmanifest', 'icono.svg', 'icono-192.png', 'icono-512.png', 'fotos/abraham.jpg'];
 
 self.addEventListener('install', e => {

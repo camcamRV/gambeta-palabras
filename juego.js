@@ -4,6 +4,9 @@
 const T = window.TEMA, M = window.Motor;
 const DIC = window.DICCIONARIO || [], NIV = window.NIVELES || [];
 const DICSET = new Set(DIC);
+const CATS = { boca: 'Boca Juniors', barca: 'FC Barcelona', futbol: 'Fútbol', idolos: 'Ídolos' };
+const GLOS = new Map(Object.entries(window.GLOSARIO || {})
+  .map(([t, [c, d]]) => [M.norm(t), { t, c, d }]));
 const E = Object.assign({
   inicial: 300, pista: 100, martillo: 200, porNivel: 25, porExtra: 5, extrasParaPremio: 10, porPremioExtras: 100,
   porCapitulo: 300, regaloMinutos: 15, porRegalo: 75, diario: [100, 150, 200, 250, 300, 400, 600], porInfinito: 15
@@ -45,6 +48,7 @@ function irA(id) {
   if (id === 'portada') pintarPortada();
   else if (id === 'mapa') pintarMapa();
   else if (id === 'album') pintarAlbum();
+  else if (id === 'diccionario') pintarDiccionario('portada');
   else mostrar(id);
 }
 
@@ -95,7 +99,7 @@ const premioHTML = n => `<div class="premio">+${n} ${GEMA}</div>`;
 function pintarPortada() {
   $('#tituloJuego').textContent = T.titulo;
   document.title = T.titulo;
-  $('#paraQuien').textContent = `¡Feliz cumpleaños, ${T.para}!`;
+  $('#paraQuien').textContent = `Para ti, ${T.para}`;
   const terminado = S.avance >= NIV.length;
   $('#btnJugar').textContent = terminado ? 'JUGAR' : `JUGAR · NIVEL ${S.avance + 1}`;
   const n = NIV[Math.min(S.avance, NIV.length - 1)];
@@ -109,6 +113,7 @@ $('#btnJugar').onclick = () => {
 };
 $('#btnMapa').onclick = () => { sonar('clic'); pintarMapa(); };
 $('#btnAlbum').onclick = () => { sonar('clic'); pintarAlbum(); };
+$('#btnDiccionario').onclick = () => { sonar('clic'); pintarDiccionario('portada'); };
 $('#btnInfinito').onclick = () => { sonar('clic'); abrirInfinito(); };
 $('#btnFinalInfinito').onclick = () => { sonar('clic'); abrirInfinito(); };
 $('#btnMenu').onclick = () => { sonar('clic'); pintarMapa(); };
@@ -168,6 +173,62 @@ function pintarAlbum() {
   mostrar('album');
 }
 
+// ---------- Diccionario ----------
+let dicVuelta = 'portada', dicCat = '';
+const sinTildes = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function pintarDiccionario(vuelta) {
+  if (vuelta) dicVuelta = vuelta;
+  const f = $('#dicFiltros');
+  if (!f.children.length) {
+    [['', 'Todas'], ...Object.entries(CATS)].forEach(([c, nombre]) => {
+      const b = document.createElement('button');
+      b.textContent = nombre; b.dataset.c = c;
+      b.onclick = () => { sonar('clic'); dicCat = c; listarDiccionario(); };
+      f.appendChild(b);
+    });
+    $('#dicBuscar').addEventListener('input', listarDiccionario);
+  }
+  $('#dicBuscar').value = '';
+  listarDiccionario();
+  mostrar('diccionario');
+  $('#listaDic').scrollTop = 0;
+}
+function listarDiccionario() {
+  $$('#dicFiltros button').forEach(b => b.classList.toggle('on', b.dataset.c === dicCat));
+  const q = sinTildes($('#dicBuscar').value.trim());
+  const items = [...GLOS.values()]
+    .filter(g => !dicCat || g.c === dicCat)
+    .filter(g => !q || sinTildes(g.t).includes(q) || sinTildes(g.d).includes(q))
+    .sort((a, b) => a.t.localeCompare(b.t, 'es'));
+  const cont = $('#listaDic');
+  if (!items.length) { cont.innerHTML = '<p class="nota">No encontramos esa palabra.</p>'; return; }
+  let html = '', ini = '';
+  items.forEach(g => {
+    const l = sinTildes(g.t)[0].toUpperCase();
+    if (!q && l !== ini) { ini = l; html += `<div class="letra-indice">${esc(l)}</div>`; }
+    html += `<div class="carta termino"><h3>${esc(g.t)}</h3><small>${esc(CATS[g.c] || '')}</small><p>${esc(g.d)}</p></div>`;
+  });
+  cont.innerHTML = html;
+}
+$('#btnVolverDic').onclick = () => {
+  sonar('clic');
+  if (dicVuelta === 'juego' && L) mostrar('juego'); else pintarPortada();
+};
+$('#btnLibro').onclick = () => {
+  sonar('clic');
+  const vistas = new Set();
+  const defs = [...L.prog.enc, ...L.prog.ext]
+    .filter(w => GLOS.has(w) && !vistas.has(w) && vistas.add(w))
+    .map(w => GLOS.get(w));
+  modal({
+    titulo: '📖 Palabras de este nivel',
+    html: defs.length
+      ? `<div class="defs">${defs.map(g => `<div><b>${esc(g.t)}</b>${esc(g.d)}</div>`).join('')}</div>`
+      : 'Cuando encuentres palabras del tema, aquí verás qué significan.',
+    botones: [{ txt: 'Seguir jugando', clase: 'oro' }, { txt: 'Diccionario completo', fn: () => pintarDiccionario('juego') }]
+  });
+};
+
 // ---------- Ajustes ----------
 function ajustes() {
   sonar('clic');
@@ -201,6 +262,7 @@ function comoJugar() {
       `• Bombilla (${E.pista}): revela una letra al azar.\n` +
       `• Martillo (${E.martillo}): toca la casilla que quieras revelar.\n` +
       `• W: cada ${E.extrasParaPremio} palabras extra ganas ${E.porPremioExtras} gemas.\n` +
+      '• 📖 Diccionario: explica las palabras de fútbol, de Boca y del Barça.\n' +
       `• Regalo gratis cada ${E.regaloMinutos} minutos y premio por cada día que juegues.\n` +
       '• Todo se gana jugando: no hay compras.',
     botones: [{ txt: '¡Entendido!', clase: 'oro' }]
@@ -477,7 +539,7 @@ function comprobar(w) {
     if (L.prog.enc.includes(w)) { resultado('ya'); aviso('Ya la encontraste'); return; }
     L.prog.enc.push(w); guardar();
     resultado('ok'); sonar(p.tema ? 'tema' : 'ok');
-    if (p.tema) aviso('⭐ ¡Palabra del tema!');
+    if (p.tema) aviso(GLOS.has(w) ? '⭐ ¡Palabra del tema! Mira su significado en 📖' : '⭐ ¡Palabra del tema!');
     actualizarCeldas(p.celdas);
     revisarFin();
   } else if (DICSET.has(w) || L.extrasTema.has(w)) {
@@ -732,8 +794,8 @@ window.addEventListener('resize', () => { ajustarCuadricula(); colocarLetras(); 
 pintarPortada();
 if (!S.bienvenida) {
   modal({
-    titulo: '🎂 ¡Feliz cumpleaños!',
-    texto: (T.dedicatoria && T.dedicatoria.bienvenida) || `¡Feliz cumpleaños, ${T.para}!`,
+    titulo: `⚽ ¡Hola, ${T.para}!`,
+    texto: (T.dedicatoria && T.dedicatoria.bienvenida) || `Este juego es para ti, ${T.para}.`,
     botones: [{ txt: '¡A jugar!', clase: 'oro', fn: () => { S.bienvenida = true; guardar(); premioDiario(); } }]
   });
 } else premioDiario();

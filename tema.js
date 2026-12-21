@@ -13,9 +13,9 @@ const TEMA = {
 
   // Mensajes del regalo
   dedicatoria: {
-    bienvenida: "¡Feliz cumpleaños, Abraham!\n\nEste juego lo hicieron especialmente para ti: cientos de niveles de Boca, el Barça y fútbol.\n¡A jugar!",
+    bienvenida: "Alguien especial quiso crear esto para ti.\n¡Esperamos que te guste!",
     titulo: "¡Campeón, Abraham!",
-    texto: "Completaste todos los niveles.\nGracias por jugar este regalo hecho con cariño.\n¡Feliz cumpleaños!",
+    texto: "Completaste todos los niveles.\nAlguien especial quiso crear esto para ti.\n¡Esperamos que te haya gustado!",
     firma: "Con cariño, Beti",
     foto: "fotos/abraham.jpg"
   },
@@ -114,8 +114,8 @@ const TEMA = {
           semillas: "TOPO PAUSA CLASE GIGIO VISION MAESTRO CEREBRO ARTISTA ELEGANCIA",
           dato: "Juan Román Riquelme jugó en el Barcelona en la temporada 2002-2003, y con Boca ganó las Copas Libertadores de 2000, 2001 y 2007." },
         { titulo: "Superclásico de palabras", subtitulo: "El gran final",
-          semillas: "DESEO VELAS TORTA FIESTA REGALO AMIGOS ALEGRIA EMOCION FAMILIA ABRAHAM SORPRESA FELICIDAD",
-          dato: "¡Feliz cumpleaños, Abraham! Que este año esté lleno de goles y alegrías." }
+          semillas: "DESEO ABRAZO SUEÑOS CARIÑO SONRISA AMIGOS ALEGRIA EMOCION FAMILIA ABRAHAM SORPRESA FELICIDAD",
+          dato: "Este juego es para ti, Abraham. ¡Que vengan muchos goles y alegrías!" }
       ]
     }
   ]

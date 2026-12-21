@@ -149,7 +149,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .cartel-nivel { white-space: nowrap; font-family: var(--titulo); font-weight: 900; font-size: 1.45rem; color: var(--oro2); line-height: 1.1; letter-spacing: 1px; }
 .cartel-cap { font-family: var(--titulo); font-weight: 700; font-size: .85rem; letter-spacing: .5px; text-transform: uppercase; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cabecera .redondo { margin-left: auto; }
-.cab-der { flex: 1; display: flex; justify-content: flex-end; }
+.cab-der { flex: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.cab-der .redondo { margin-left: 0; }
+.libro { font-size: 1.2rem; }
 .subtitulo {
   text-align: center; font-weight: 700; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase;
   padding: 8px 12px 0; text-shadow: 0 2px 6px rgba(0,0,0,.85);
@@ -278,3 +280,27 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 #aviso.on { opacity: 1; transform: translate(-50%, 0); }
 #confeti { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 40; }
+
+/* ---------- Diccionario ---------- */
+.dic-herramientas { padding: 12px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+#dicBuscar {
+  width: 100%; font: inherit; font-weight: 700; font-size: 1rem; color: #fff; padding: 11px 16px;
+  background: rgba(12,24,64,.92); border: 2px solid var(--oro); border-radius: 14px; outline: none;
+  user-select: text; -webkit-user-select: text;
+}
+#dicBuscar::placeholder { color: rgba(255,255,255,.6); }
+.dic-filtros { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.dic-filtros button {
+  flex: none; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: .8rem;
+  background: rgba(12,24,64,.9); border: 2px solid rgba(226,184,90,.6);
+}
+.dic-filtros button.on { background: linear-gradient(var(--oro2), var(--oro)); color: var(--azul); border-color: #fff3c9; }
+.termino { padding: 12px 14px; }
+.termino h3 { font-family: var(--titulo); color: var(--oro2); font-size: 1.05rem; margin-bottom: 2px; }
+.termino small { opacity: .7; display: block; margin-bottom: 6px; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; }
+.termino p { line-height: 1.45; font-size: .93rem; }
+.letra-indice { font-family: var(--titulo); color: var(--oro2); font-size: 1.2rem; margin: 14px 4px 6px; text-shadow: 0 2px 4px rgba(0,0,0,.8); }
+.letra-indice:first-child { margin-top: 0; }
+#modalCuerpo .defs { text-align: left; display: flex; flex-direction: column; gap: 10px; }
+#modalCuerpo .defs div { background: rgba(0,0,0,.25); border-radius: 12px; padding: 10px 12px; font-size: .92rem; line-height: 1.4; }
+#modalCuerpo .defs b { color: var(--oro2); display: block; }
