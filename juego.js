@@ -33,9 +33,22 @@ const TEMA_PALABRAS = [...new Set([
 
 // ---------- Guardado ----------
 const KEY = 'gambeta-palabras-v1';
+// Jugadores: el primero usa la clave original (así nadie pierde su progreso); los demás, KEY:id
+const PKEY = 'gambeta-perfiles';
+const PERF = (() => {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
+  if (!p || !Array.isArray(p.lista) || !p.lista.length) p = { activo: 'p0', lista: [{ id: 'p0', nombre: T.para || 'Jugador 1' }] };
+  if (!p.lista.some(j => j.id === p.activo)) p.activo = p.lista[0].id;
+  return p;
+})();
+const guardarPerfiles = () => { try { localStorage.setItem(PKEY, JSON.stringify(PERF)); } catch (e) {} };
+const claveDe = id => id === 'p0' ? KEY : KEY + ':' + id;
+const CLAVE = claveDe(PERF.activo);
+const JUGADOR = PERF.lista.find(j => j.id === PERF.activo);
 const S = (() => {
   let s = null;
-  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { s = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) {}
   if (!s || typeof s !== 'object') s = {};
   const def = {
     gemas: E.inicial, avance: 0, parcial: null, sonido: true, regalo: 0,
@@ -47,7 +60,7 @@ const S = (() => {
 })();
 // Figuritas de los niveles ya jugados (por si el progreso es anterior al álbum)
 for (let i = 0; i < Math.min(S.avance, NIV.length); i++) if (!S.figus.includes(i)) S.figus.push(i);
-const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) {} };
 
 // ---------- Utilidades de interfaz ----------
 function mostrar(id) { $$('.pantalla').forEach(p => p.classList.toggle('activa', p.id === id)); }
@@ -112,6 +125,7 @@ function pintarPortada() {
   const foto = (T.dedicatoria || {}).foto, fp = $('#fotoPortada');
   if (foto) { fp.querySelector('img').src = foto; fp.hidden = false; fp.querySelector('img').onerror = () => { fp.hidden = true; }; } else fp.hidden = true;
   $('#txtFigus').textContent = `${S.figus.length}/${NIV.length}`;
+  $('#txtJugador').textContent = JUGADOR.nombre;
   const terminado = S.avance >= NIV.length;
   $('#btnJugar').textContent = terminado ? 'JUGAR' : `JUGAR · NIVEL ${S.avance + 1}`;
   const n = NIV[Math.min(S.avance, NIV.length - 1)];
@@ -131,6 +145,65 @@ $('#btnInfinito').onclick = () => { sonar('clic'); abrirInfinito(); };
 $('#btnFinalInfinito').onclick = () => { sonar('clic'); abrirInfinito(); };
 $('#btnMenu').onclick = () => { sonar('clic'); pintarMapa(); };
 $('#btnAjustes').onclick = ajustes;
+$('#btnJugador').onclick = jugadores;
+
+// ---------- Jugadores y copia de seguridad ----------
+function jugadores() {
+  sonar('clic');
+  const filas = PERF.lista.map(j => `<button class="jugador-fila${j.id === PERF.activo ? ' activo' : ''}" data-id="${esc(j.id)}">
+    <span class="avatar">${esc(j.nombre.charAt(0).toUpperCase())}</span><b>${esc(j.nombre)}</b>${j.id === PERF.activo ? '<small>Jugando</small>' : '<small>Cambiar</small>'}</button>`).join('');
+  modal({
+    titulo: 'Jugadores',
+    html: `<p class="ayuda-txt">Cada jugador tiene su propio progreso, gemas y figuritas.</p><div class="lista-jugadores">${filas}</div>` +
+      `<div class="nuevo-jugador"><input id="nombreNuevo" maxlength="18" placeholder="Nombre del nuevo jugador" autocomplete="off"><button class="btn chico oro" id="btnCrearJugador">Agregar</button></div>`,
+    alAbrir: c => {
+      c.querySelectorAll('.jugador-fila').forEach(b => b.onclick = () => {
+        if (b.dataset.id === PERF.activo) return;
+        PERF.activo = b.dataset.id; guardarPerfiles(); location.reload();
+      });
+      c.querySelector('#btnCrearJugador').onclick = () => {
+        const nombre = c.querySelector('#nombreNuevo').value.trim().slice(0, 18);
+        if (!nombre) { c.querySelector('#nombreNuevo').focus(); return; }
+        const id = 'p' + Date.now().toString(36);
+        PERF.lista.push({ id, nombre }); PERF.activo = id; guardarPerfiles(); location.reload();
+      };
+    },
+    botones: [{ txt: 'Cerrar', clase: 'oro' }, { txt: 'Copia de seguridad', fn: copiaSeguridad }]
+  });
+}
+const aCodigo = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const deCodigo = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g, '')))));
+function copiaSeguridad() {
+  const codigo = aCodigo({ v: 1, nombre: JUGADOR.nombre, s: S });
+  modal({
+    titulo: 'Copia de seguridad',
+    html: `<p class="ayuda-txt">Guarda este código (por ejemplo, mándatelo por WhatsApp). Con él recuperas tu progreso en otro celular o si se borra el navegador.</p>` +
+      `<textarea id="codigoCopia" readonly rows="4">${esc(codigo)}</textarea>` +
+      `<button class="btn chico" id="btnCopiar">Copiar código</button>` +
+      `<p class="ayuda-txt">¿Tienes un código? Pégalo aquí para recuperar tu progreso:</p>` +
+      `<textarea id="codigoPegar" rows="3" placeholder="Pega tu código"></textarea>`,
+    alAbrir: c => {
+      c.querySelector('#btnCopiar').onclick = async e => {
+        const t = c.querySelector('#codigoCopia');
+        try { await navigator.clipboard.writeText(t.value); } catch (err) { t.select(); document.execCommand('copy'); }
+        e.target.textContent = '¡Copiado!';
+      };
+    },
+    botones: [
+      { txt: 'Recuperar progreso', clase: 'oro', fn: () => {
+        const t = document.querySelector('#codigoPegar');
+        const valor = t ? t.value.trim() : '';
+        if (!valor) return;
+        let datos = null;
+        try { datos = deCodigo(valor); } catch (e) {}
+        if (!datos || !datos.s || typeof datos.s !== 'object') { aviso('Ese código no es válido'); return; }
+        localStorage.setItem(CLAVE, JSON.stringify(datos.s));
+        location.reload();
+      } },
+      { txt: 'Cerrar' }
+    ]
+  });
+}
 $('#btnAjustesPortada').onclick = ajustes;
 
 // ---------- Mapa ----------
@@ -235,6 +308,36 @@ function activarSobre(c) {
   };
 }
 
+// ---------- Palabra estrella del nivel ----------
+// Oculta la palabra (y su plural) dentro de su propia definición para usarla como pista
+function ocultarEn(texto, w) {
+  return texto.replace(/[\p{L}']+/gu, t => {
+    const n = M.norm(t);
+    return n === w || n === w + 'S' || n === w + 'ES' ? '_ '.repeat(w.length).trim() : t;
+  });
+}
+function pintarEstrella() {
+  const b = $('#btnEstrella'), w = L && L.estrella, g = w && GLOS.get(w);
+  if (!g) { b.hidden = true; return; }
+  const ok = L.prog.enc.includes(w);
+  b.hidden = false;
+  b.classList.toggle('encontrada', ok);
+  b.innerHTML = ok
+    ? `⭐ <b>${esc(g.t.toUpperCase())}</b> <span>· ¿Qué tiene que ver?</span>`
+    : `⭐ <b>Palabra estrella</b> <span>· ${w.length} letras · Ver pista</span>`;
+}
+$('#btnEstrella').onclick = () => {
+  sonar('clic');
+  const w = L.estrella, g = GLOS.get(w), ok = L.prog.enc.includes(w);
+  modal({
+    titulo: ok ? `⭐ ${g.t}` : '⭐ Palabra estrella',
+    html: ok
+      ? `<div class="dato">${esc(g.d)}</div><small class="ayuda">Es la palabra del capítulo «${esc(L.cap.titulo)}». Las demás palabras se forman con sus letras.</small>`
+      : `<div class="dato"><b>Pista:</b> ${esc(ocultarEn(g.d, w))}</div><small class="ayuda">Tiene ${w.length} letras y es la palabra del capítulo «${esc(L.cap.titulo)}». Encuéntrala para ganar su figurita.</small>`,
+    botones: [{ txt: 'Seguir jugando', clase: 'oro' }]
+  });
+};
+
 // ---------- Diccionario ----------
 let dicVuelta = 'portada', dicCat = '';
 const sinTildes = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -319,7 +422,8 @@ function comoJugar() {
   modal({
     titulo: 'Cómo jugar',
     texto: '• Desliza el dedo por las letras de la rueda para formar palabras.\n' +
-      '• Cada palabra del crucigrama se coloca sola. Las palabras doradas son del tema.\n' +
+      '• ⭐ Cada nivel tiene una palabra estrella del capítulo: toca la pista de arriba para saber de qué se trata.\n' +
+      '• Las demás palabras se forman con sus letras. Las doradas son de fútbol.\n' +
       '• Las palabras que no están en el crucigrama son extra: te dan gemas.\n' +
       `• Lamparita (${E.pista}): muestra una letra al azar.\n` +
       `• Martillo (${E.martillo}): toca la casilla que quieras revelar.\n` +
@@ -337,7 +441,7 @@ function confirmarReinicio() {
     texto: 'Se borrará todo el progreso y las gemas. No se puede deshacer.',
     botones: [
       { txt: 'Cancelar', clase: 'oro' },
-      { txt: 'Sí, borrar todo', clase: 'peligro', fn: () => { localStorage.removeItem(KEY); location.reload(); } }
+      { txt: 'Sí, borrar todo', clase: 'peligro', fn: () => { localStorage.removeItem(CLAVE); location.reload(); } }
     ]
   });
 }
@@ -412,6 +516,8 @@ function iniciar(nivel) {
   $('#txtNivel').textContent = L.nivelTxt;
   $('#txtCapitulo').textContent = L.cap.titulo;
   $('#txtSubtitulo').textContent = L.cap.subtitulo || '';
+  L.estrella = d.w || '';
+  pintarEstrella();
   $('#txtSaga').textContent = L.saga.nombre;
   $('#costoPista').textContent = E.pista;
   $('#costoMartillo').textContent = E.martillo;
@@ -602,7 +708,8 @@ function comprobar(w) {
     if (L.prog.enc.includes(w)) { resultado('ya'); aviso('Ya la encontraste'); return; }
     L.prog.enc.push(w); guardar();
     resultado('ok'); sonar(p.tema ? 'tema' : 'ok');
-    if (p.tema) aviso(GLOS.has(w) ? '⭐ ¡Palabra del tema! Mira su significado en 📖' : '⭐ ¡Palabra del tema!');
+    if (w === L.estrella) { aviso('⭐ ¡Encontraste la palabra estrella!'); pintarEstrella(); }
+    else if (p.tema) aviso(GLOS.has(w) ? '⭐ ¡Palabra del tema! Mira su significado en 📖' : '⭐ ¡Palabra del tema!');
     actualizarCeldas(p.celdas);
     revisarFin();
   } else if (DICSET.has(w) || L.extrasTema.has(w)) {
@@ -860,7 +967,13 @@ function confeti() {
 // ---------- Arranque ----------
 window.addEventListener('resize', () => { ajustarCuadricula(); colocarLetras(); });
 pintarPortada();
-if (!S.bienvenida) {
+if (!S.bienvenida && PERF.activo !== 'p0') {
+  modal({
+    titulo: `⚽ ¡Bienvenido, ${JUGADOR.nombre}!`,
+    texto: 'Une las letras de la rueda, encuentra la palabra estrella de cada nivel y llena tu álbum de figuritas.',
+    botones: [{ txt: '¡A jugar!', clase: 'oro', fn: () => { S.bienvenida = true; guardar(); premioDiario(); } }]
+  });
+} else if (!S.bienvenida) {
   modal({
     titulo: `⚽ ¡Hola, ${T.para}!`,
     html: ((T.dedicatoria || {}).foto ? `<img class="foto-bienvenida" src="${esc(T.dedicatoria.foto)}" alt="">` : '') +

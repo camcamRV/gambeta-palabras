@@ -406,3 +406,57 @@ button.figu:active { transform: scale(.94) rotate(-2deg); }
 .tarjeta h2:empty { display: none; }
 .cabecera .escudo { width: 44px; height: 50px; }
 .cab-izq .pill { font-size: .9rem; }
+
+/* ---------- Cabecera del juego ordenada ---------- */
+.cabecera { align-items: center; padding: 8px 12px 0; }
+.cabecera .cartel { margin-top: -8px; min-width: 0; max-width: 58%; padding: 6px 18px 8px; }
+.cabecera .redondo { margin-left: 0; }
+.ico-svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.barra-info { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px 0; }
+.barra-info .cab-pills { flex-direction: row; align-items: center; gap: 6px; }
+.barra-info .pill { font-size: .95rem; }
+.chip-estrella {
+  align-self: center; margin: 8px 12px 0; max-width: calc(100% - 24px); padding: 7px 14px; border-radius: 999px;
+  background: rgba(10,20,55,.9); border: 2px solid var(--oro); color: #fff; font-size: .85rem; font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0,0,0,.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  animation: latirSuave 2.4s ease-in-out infinite;
+}
+.chip-estrella[hidden] { display: none; }
+.chip-estrella b { color: var(--oro2); }
+.chip-estrella span { opacity: .8; }
+.chip-estrella.encontrada { background: linear-gradient(var(--oro2), var(--oro)); color: var(--azul); animation: none; }
+.chip-estrella.encontrada b { color: var(--azul); }
+@keyframes latirSuave { 50% { box-shadow: 0 0 0 4px rgba(246,220,147,.25), 0 3px 10px rgba(0,0,0,.35); } }
+.subtitulo { padding-top: 6px; font-size: .75rem; opacity: .9; }
+
+/* ---------- Título de la portada legible ---------- */
+.placa {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 30px 22px 12px; margin-top: 22px; width: min(100%, 340px);
+  background: linear-gradient(rgba(12,24,64,.94), rgba(8,16,44,.94)); border: 2px solid var(--oro); border-radius: 20px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.45);
+}
+.placa .escudo { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 50px; height: 57px; }
+.placa .titulo-juego { font-size: clamp(1.5rem, 7vw, 2rem); filter: drop-shadow(0 2px 2px rgba(0,0,0,.8)); }
+.placa .para { margin: 0; font-size: 1rem; color: #fff; }
+
+/* ---------- Jugadores ---------- */
+input, textarea { user-select: text; -webkit-user-select: text; }
+.pill.jugador { padding: 3px 12px 3px 4px; max-width: 46vw; }
+.pill.jugador #txtJugador { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(var(--oro2), var(--oro)); color: var(--azul); font-family: var(--titulo); font-weight: 900; }
+.avatar.chico { width: 24px; height: 24px; font-size: .8rem; }
+#modalCuerpo .ayuda-txt { font-size: .88rem; opacity: .85; margin: 0 0 8px; white-space: normal; }
+.lista-jugadores { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.jugador-fila { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; text-align: left;
+  background: rgba(0,0,0,.25); border: 2px solid rgba(226,184,90,.4); }
+.jugador-fila b { flex: 1; }
+.jugador-fila small { opacity: .7; font-size: .75rem; }
+.jugador-fila.activo { border-color: var(--oro); background: rgba(226,184,90,.15); }
+.nuevo-jugador { display: flex; gap: 8px; }
+.nuevo-jugador input, #modalCuerpo textarea {
+  flex: 1; min-width: 0; font: inherit; font-size: .9rem; color: #fff; padding: 10px 12px; border-radius: 12px;
+  background: rgba(0,0,0,.3); border: 2px solid rgba(226,184,90,.6); outline: none;
+}
+#modalCuerpo textarea { width: 100%; resize: none; font-size: .7rem; font-family: monospace; margin-bottom: 8px; white-space: pre-wrap; word-break: break-all; }

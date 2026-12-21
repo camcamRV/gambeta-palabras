@@ -115,7 +115,7 @@
     const comunes = posibles.filter(p => p.rank < limiteComun && !tema.has(p.w))
       .map(p => ({ w: p.w, k: p.rank * (0.6 + rnd() * 0.8) - p.w.length * 300 }))
       .sort((a, b) => a.k - b.k).map(p => p.w);
-    let elegidas = [semilla, ...delTema.slice(0, 3), ...comunes].slice(0, objetivo);
+    let elegidas = [semilla, ...delTema.slice(0, 5), ...comunes].slice(0, objetivo);
 
     let lay = null;
     for (let vuelta = 0; vuelta < 8; vuelta++) {

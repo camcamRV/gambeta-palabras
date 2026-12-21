@@ -13,6 +13,14 @@ const tema = new Set(lista(TEMA.palabrasTema));
 TEMA.sagas.forEach(s => s.capitulos.forEach(c => lista(c.semillas).forEach(w => tema.add(w))));
 const temaArr = [...tema];
 const DICSET = new Set(DIC);
+// Palabras válidas pero raras o que no se entienden: no se usan para armar el crucigrama
+// (si el jugador las encuentra, igual cuentan como palabra extra).
+const RARAS = new Set(lista(`TITI OPA NIA MEE FRAC ENE TATA PAO FRAY TEA BEY PUS BEL ASA ELLE ORA ATO QUI TEX ATA
+  DUO RAE ZEN UNI PAULO GIN LEIA ARRE PESE GEN OIA SEO CAP DESE CAIA AME UNIO DATA ARE USES UNE MEO REO OREO PIS
+  TIA TIO SOS DIO OSA OSO ESE ESA ESO ASI AJA OLE OSE ODA ATE ETA ITA OTE ONU UPS AGH BAH EH OH UH AH TAN NOE NOS
+  LOS LAS LES SUS MIS TUS OTRO OTRA CUAL SEA SEAN FUE IBA ERA ERAN HAN HAS HAY HUBO DEL ALA ALAS
+  SIEN RUE IES EPA CURE LEN POS TATE CHA JAN CAN CAI SPOT BOOM LEA USE PUAS TIAS RIEN CURE SEXTA RAJA REI SITA ALE LEAN RENE ALIEN`));
+const DIC_CLARO = DIC.filter(w => !RARAS.has(w));
 
 const niveles = [], vistas = new Set(), avisos = [];
 let cap = 0;
@@ -31,9 +39,9 @@ TEMA.sagas.forEach((saga, si) => {
       const base = Math.round(semilla.length * 0.8) + Math.floor(n / 60);
       const probar = letras => {
         let nivel = null;
-        for (const [objetivo, limiteComun] of [[base, 9000], [base, 16000], [base - 1, 25000]]) {
+        for (const [objetivo, limiteComun] of [[base, 3500], [base, 6000], [base - 1, 6000], [base - 1, 9000], [base - 2, 14000]]) {
           nivel = Motor.generarNivel({
-            semilla, letras, numero: n + 1, dic: DIC, tema: temaArr,
+            semilla, letras, numero: n + 1, dic: DIC_CLARO, tema: temaArr,
             objetivo: Math.max(3, Math.min(9, objetivo)), limiteComun
           });
           if (nivel && nivel.grid.length >= Math.min(4, Math.max(3, base))) break;

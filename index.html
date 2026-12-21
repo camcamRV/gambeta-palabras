@@ -21,12 +21,12 @@
   <section id="portada" class="pantalla activa">
     <div class="portada-arriba">
       <div class="pill"><i class="gema"></i><span class="txt-gemas">0</span></div>
+      <button class="pill jugador" id="btnJugador" aria-label="Cambiar de jugador"><span class="avatar chico">👤</span><span id="txtJugador"></span></button>
       <button class="redondo chico" id="btnAjustesPortada" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
     </div>
     <div class="portada-centro">
       <figure class="foto-portada" id="fotoPortada" hidden><img alt="Foto de la dedicatoria"></figure>
-      <div class="marca"><div class="escudo"></div><h1 class="titulo-juego" id="tituloJuego"></h1></div>
-      <p class="para" id="paraQuien"></p>
+      <div class="placa"><div class="escudo" aria-hidden="true"></div><h1 class="titulo-juego" id="tituloJuego"></h1><p class="para" id="paraQuien"></p></div>
       <button class="btn oro" id="btnJugar">JUGAR</button>
       <div class="menu-grid">
         <button class="tile" id="btnFiguritas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M10 4.5l1.2-.3a2 2 0 0 1 2.4 1.4l3.3 12.2a2 2 0 0 1-1.4 2.4l-1.5.4" fill="none"/><circle cx="8.5" cy="11" r="2.4"/></svg><b>Figuritas</b><small id="txtFigus"></small></button>
@@ -87,22 +87,21 @@
   <!-- JUEGO -->
   <section id="juego" class="pantalla">
     <header class="cabecera">
-      <div class="cab-izq">
-        <button class="escudo" id="btnMenu" aria-label="Menú"></button>
-        <div class="cab-pills">
-          <div class="pill"><i class="gema"></i><span class="txt-gemas">0</span></div>
-          <div class="pill chica"><span class="estrella">★</span><span id="txtCopas">0</span></div>
-        </div>
-      </div>
+      <button class="redondo chico" id="btnMenu" aria-label="Mapa de niveles"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none"/><path d="M9 4v14M15 6v14"/></svg></button>
       <div class="cartel">
         <div class="cartel-nivel" id="txtNivel">NIVEL 1</div>
         <div class="cartel-cap" id="txtCapitulo"></div>
       </div>
-      <div class="cab-der">
-        <button class="redondo" id="btnAjustes" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
-        <button class="redondo chico libro" id="btnLibro" aria-label="Diccionario de este nivel">📖</button>
-      </div>
+      <button class="redondo chico" id="btnAjustes" aria-label="Ajustes"><i class="ico-engranaje"></i></button>
     </header>
+    <div class="barra-info">
+      <div class="cab-pills">
+        <div class="pill"><i class="gema"></i><span class="txt-gemas">0</span></div>
+        <div class="pill chica" title="Capítulos completados"><span class="estrella">★</span><span id="txtCopas">0</span></div>
+      </div>
+      <button class="redondo chico libro" id="btnLibro" aria-label="Diccionario de este nivel">📖</button>
+    </div>
+    <button class="chip-estrella" id="btnEstrella" hidden></button>
     <div class="subtitulo" id="txtSubtitulo"></div>
 
     <div id="tablero"><div id="cuadricula"></div></div>
