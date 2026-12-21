@@ -146,9 +146,11 @@ function svg(g, tema, numero) {
   const tipo = k.split(':')[0], num = k.split(':')[1];
   const nombre = g.t;
   const tamT = nombre.length > 12 ? 9 : nombre.length > 9 ? 11 : 13;
-  const dorada = tipo === 'img' || tipo === 'foto';
+  const conImg = tipo === 'img' || tipo === 'foto';
+  // Las ilustraciones de Firefly (fig-*.jpg) llevan el marco del equipo; las demás, marco dorado.
+  const dorada = conImg && !k.includes('/fig-');
   let base = fondo(tema, p, id), centro = '';
-  if (dorada) {
+  if (conImg) {
     const src = tipo === 'foto' ? (g.foto || '') : k.slice(4);
     base = `<rect width="150" height="200" fill="#12245a"/><image href="${esc(src)}" x="0" y="0" width="150" height="200" preserveAspectRatio="xMidYMid slice"/>
       <rect width="150" height="200" fill="url(#vineta${id})"/>`;
@@ -169,7 +171,7 @@ function svg(g, tema, numero) {
     <radialGradient id="halo${id}"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <clipPath id="borde${id}"><rect x="6" y="6" width="138" height="188" rx="10"/></clipPath>
   </defs>
-  <rect width="150" height="200" rx="14" fill="${dorada ? `url(#oro${id})` : '#fff'}"/>
+  <rect width="150" height="200" rx="14" fill="${dorada ? `url(#oro${id})` : conImg ? `url(#g${id})` : '#fff'}"/>
   <g clip-path="url(#borde${id})">${base}${centro}</g>
   <rect x="6" y="6" width="138" height="188" rx="10" fill="none" stroke="rgba(0,0,0,.25)"/>
   ${numero ? `<circle cx="24" cy="24" r="13" fill="rgba(10,20,55,.88)" stroke="${dorada ? '#f6dc93' : '#fff'}" stroke-width="2"/>

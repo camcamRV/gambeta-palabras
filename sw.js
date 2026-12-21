@@ -1,9 +1,10 @@
 // Permite jugar sin conexión. Primero intenta la red (así siempre se ve la última versión)
 // y, si no hay conexión, usa la copia guardada.
-const CACHE = 'gambeta-v4';
+const CACHE = 'gambeta-v5';
 const ARCHIVOS = ['./', 'index.html', 'estilos.css', 'tema.js', 'motor.js', 'diccionario.js', 'niveles.js', 'glosario.js', 'figuritas.js',
   'escena.js', 'juego.js', 'manifest.webmanifest', 'icono.svg', 'icono-192.png', 'icono-512.png', 'fotos/abraham.jpg',
-  'ilustraciones/boca-equipo.jpg', 'ilustraciones/diez.jpg', 'ilustraciones/diego.jpg', 'ilustraciones/campeones.jpg'];
+  'ilustraciones/boca-equipo.jpg', 'ilustraciones/diez.jpg', 'ilustraciones/diego.jpg', 'ilustraciones/campeones.jpg',
+  'ilustraciones/fig-arbitro.jpg', 'ilustraciones/fig-arquero.jpg', 'ilustraciones/fig-barco.jpg', 'ilustraciones/fig-bombo.jpg', 'ilustraciones/fig-bombonera.jpg', 'ilustraciones/fig-caminito.jpg', 'ilustraciones/fig-campnou.jpg', 'ilustraciones/fig-chilena.jpg', 'ilustraciones/fig-copa.jpg', 'ilustraciones/fig-gambeta.jpg', 'ilustraciones/fig-hinchada.jpg', 'ilustraciones/fig-masia.jpg', 'ilustraciones/fig-mosaico.jpg', 'ilustraciones/fig-riachuelo.jpg', 'ilustraciones/fig-tango.jpg', 'ilustraciones/fig-tikitaka.jpg', 'ilustraciones/fig-tokio.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
