@@ -393,7 +393,8 @@ function listarDiccionario() {
   items.forEach(g => {
     const l = sinTildes(g.t)[0].toUpperCase();
     if (!q && l !== ini) { ini = l; html += `<div class="letra-indice">${esc(l)}</div>`; }
-    html += `<div class="carta termino"><h3>${esc(g.t)}</h3><small>${esc(CATS[g.c] || '')}</small><p>${esc(g.d)}</p></div>`;
+    const img = String(g.k).startsWith('img:') ? `<img class="termino-img" src="${esc(g.k.slice(4))}" alt="" loading="lazy">` : '';
+    html += `<div class="carta termino">${img}<h3>${esc(g.t)}</h3><small>${esc(CATS[g.c] || '')}</small><p>${esc(g.d)}</p></div>`;
   });
   cont.innerHTML = html;
 }

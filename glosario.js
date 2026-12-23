@@ -1,16 +1,13 @@
 // =====================================================================
-//  DICCIONARIO Y FIGURITAS: qué significa cada palabra del tema.
+//  DICCIONARIO: qué significa cada palabra del tema.
 //  Pensado para quien no sigue el fútbol o no conoce a Boca y al Barça.
 //  Usa los términos de Latinoamérica (arco, arquero, cancha, alargue…).
 //
-//  Formato:  "Palabra con tildes": ["categoría", "definición", "dibujo"]
+//  Formato:  "Palabra con tildes": ["categoría", "definición", "imagen"]
 //  Categorías: boca, barca, futbol, idolos, especial (especial no sale en el diccionario).
-//  Dibujo de la figurita (opcional):
-//    jugador / jugador:10 (camiseta con nombre y número), dt (entrenador), estadio,
-//    ciudad, copa, pelota, tarjeta, silbato, bombo, bandera, barco, camiseta, arco,
-//    botin, estrella, corazon, mapa, casas, nota (música), libro,
-//    img:ruta/archivo.jpg (ilustración a toda la figurita) o foto (la foto de la dedicatoria).
-//  Cada palabra semilla de tema.js debería tener su entrada: es la figurita de su nivel.
+//  El tercer campo es una imagen opcional para el Diccionario (img:ruta/archivo.jpg);
+//  los otros tipos de dibujo se ignoran.
+//  Cada palabra semilla de tema.js debería tener su entrada.
 // =====================================================================
 (function (r) {
 const GLOSARIO = {

@@ -298,7 +298,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   background: rgba(12,24,64,.9); border: 2px solid rgba(226,184,90,.6);
 }
 .dic-filtros button.on { background: linear-gradient(var(--oro2), var(--oro)); color: var(--azul); border-color: #fff3c9; }
-.termino { padding: 12px 14px; }
+.termino { padding: 12px 14px; display: flow-root; }
+.termino-img { float: right; width: 64px; height: 85px; margin: 0 0 6px 10px; border-radius: 8px; object-fit: cover; }
 .termino h3 { font-family: var(--titulo); color: var(--oro2); font-size: 1.05rem; margin-bottom: 2px; }
 .termino small { opacity: .7; display: block; margin-bottom: 6px; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; }
 .termino p { line-height: 1.45; font-size: .93rem; }
