@@ -6,7 +6,8 @@
   "scripts": {
     "diccionario": "node herramientas/preparar-diccionario.js",
     "niveles": "node herramientas/generar-niveles.js",
-    "servir": "node herramientas/servidor.js"
+    "servir": "node herramientas/servidor.js",
+    "test": "node --test \"pruebas/*.test.js\""
   },
   "devDependencies": {
     "an-array-of-spanish-words": "^2.0.0"

@@ -1,0 +1,279 @@
+# Fuentes de camisetas.js
+
+Páginas consultadas el 23 de diciembre de 2026, una por jugador (en el orden del álbum).
+
+Cómo se verificó:
+
+- **Club y años**: de la ficha (infobox) de Wikipedia de cada jugador. Se anotan los años en el primer equipo; los préstamos cortos van dentro del período.
+- **Posición y país**: de la misma ficha, traducidos a términos de Latinoamérica. La posición de Joan Gamper no figura en su ficha: «Delantero» no está confirmado.
+- **Dato**: tomado del texto de esa página, salvo los casos de la lista de abajo.
+- Domingo Tarasconi: la ficha en inglés dice 1922-1942 y la de Wikipedia en español, 1922-1932; se usó la española (tiene la tabla por temporada).
+- Orlando Peçanha y Carmelo Simeone se descartaron porque el texto y la ficha daban años distintos en Boca.
+
+Datos que **no** se confirmaron en la página citada (hechos muy conocidos, sacados de memoria; conviene revisarlos si hay dudas):
+
+- Lionel Messi: máximo goleador de la historia del Barça y campeón del mundo 2022.
+- Campeones del mundo: Xavi, Busquets y Piqué (2010); Ronaldinho y Rivaldo (2002); Ruggeri (1986); Tarantini (1978); Paredes (2022); Griezmann, Dembélé y Umtiti (2018); Thuram (1998).
+- Balones de Oro de Ronaldinho (2005) y Rivaldo (1999).
+- Pep Guardiola: dos Champions como DT. Neymar: la Champions 2015 con el tridente.
+- Sergio Romero: arquero titular en la final del Mundial 2014.
+- Carlos Mac Allister: que su hijo Alexis fue campeón del mundo 2022 (la página confirma que es su hijo).
+- Marcos Alonso Peña: que su hijo jugó en el Barça (la página confirma abuelo, padre e hijo futbolistas).
+- Mascherano: que en el Barça pasó de volante a defensor central (la página dice que jugaba en los dos puestos).
+- Alexis Sánchez: el apodo «Niño Maravilla».
+- G. Barros Schelotto: las cuatro Copas Libertadores (la página confirma la de 2003 y su etapa 1997-2007).
+
+## Jugadores
+
+- 1. Edinson Cavani — https://en.wikipedia.org/wiki/Edinson_Cavani
+- 2. Gerard Piqué — https://en.wikipedia.org/wiki/Gerard_Piqu%C3%A9
+- 3. Juan Sebastián Verón — https://en.wikipedia.org/wiki/Juan_Sebasti%C3%A1n_Ver%C3%B3n
+- 4. Lamine Yamal — https://en.wikipedia.org/wiki/Lamine_Yamal
+- 5. Blas Giunta — https://en.wikipedia.org/wiki/Blas_Giunta
+- 6. Michael Laudrup — https://en.wikipedia.org/wiki/Michael_Laudrup
+- 7. Rubén Suñé — https://en.wikipedia.org/wiki/Rub%C3%A9n_Su%C3%B1%C3%A9
+- 8. Antoni Ramallets — https://en.wikipedia.org/wiki/Antoni_Ramallets
+- 9. Claudio Vacca — https://en.wikipedia.org/wiki/Claudio_Vacca
+- 10. Martín Palermo — https://en.wikipedia.org/wiki/Mart%C3%ADn_Palermo
+- 11. Pep Guardiola — https://en.wikipedia.org/wiki/Pep_Guardiola
+- 12. Darío Benedetto — https://en.wikipedia.org/wiki/Dar%C3%ADo_Benedetto
+- 13. César Rodríguez — https://en.wikipedia.org/wiki/C%C3%A9sar_Rodr%C3%ADguez_(footballer,_born_1920)
+- 14. Gabriel Batistuta — https://en.wikipedia.org/wiki/Gabriel_Batistuta
+- 15. Neymar — https://en.wikipedia.org/wiki/Neymar
+- 16. Oscar Ruggeri — https://en.wikipedia.org/wiki/Oscar_Ruggeri
+- 17. Samuel Eto'o — https://en.wikipedia.org/wiki/Samuel_Eto'o
+- 18. Leandro Paredes — https://en.wikipedia.org/wiki/Leandro_Paredes
+- 19. Txiki Begiristain — https://en.wikipedia.org/wiki/Txiki_Begiristain
+- 20. Ronaldinho — https://en.wikipedia.org/wiki/Ronaldinho
+- 21. Ángel Clemente Rojas — https://en.wikipedia.org/wiki/%C3%81ngel_Clemente_Rojas
+- 22. Sándor Kocsis — https://en.wikipedia.org/wiki/S%C3%A1ndor_Kocsis
+- 23. Hugo Ibarra — https://en.wikipedia.org/wiki/Hugo_Ibarra
+- 24. Luis Suárez — https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Uruguayan_footballer)
+- 25. Cristian Pavón — https://en.wikipedia.org/wiki/Cristian_Pavon
+- 26. Ronaldo Nazário — https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)
+- 27. Pedro Calomino — https://en.wikipedia.org/wiki/Pedro_Calomino
+- 28. Gary Lineker — https://en.wikipedia.org/wiki/Gary_Lineker
+- 29. Fernando Gago — https://en.wikipedia.org/wiki/Fernando_Gago
+- 30. Carlos Tevez — https://en.wikipedia.org/wiki/Carlos_Tevez
+- 31. Romário — https://en.wikipedia.org/wiki/Rom%C3%A1rio
+- 32. Alberto Tarantini — https://en.wikipedia.org/wiki/Alberto_Tarantini
+- 33. Pedri — https://en.wikipedia.org/wiki/Pedri
+- 34. Natalio Pescia — https://en.wikipedia.org/wiki/Natalio_Pescia
+- 35. Carles Rexach — https://en.wikipedia.org/wiki/Carles_Rexach
+- 36. Sergio Romero — https://en.wikipedia.org/wiki/Sergio_Romero
+- 37. Ricardo Zamora — https://en.wikipedia.org/wiki/Ricardo_Zamora
+- 38. Walter Samuel — https://en.wikipedia.org/wiki/Walter_Samuel
+- 39. Luís Figo — https://en.wikipedia.org/wiki/Lu%C3%ADs_Figo
+- 40. Xavi Hernández — https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)
+- 41. Marcos Rojo — https://en.wikipedia.org/wiki/Marcos_Rojo
+- 42. Robert Lewandowski — https://en.wikipedia.org/wiki/Robert_Lewandowski
+- 43. Roberto Mouzo — https://en.wikipedia.org/wiki/Roberto_Mouzo
+- 44. Bernd Schuster — https://en.wikipedia.org/wiki/Bernd_Schuster
+- 45. Américo Tesoriere — https://en.wikipedia.org/wiki/Am%C3%A9rico_Tesoriere
+- 46. Zoltán Czibor — https://en.wikipedia.org/wiki/Zolt%C3%A1n_Czibor
+- 47. Mario Boyé — https://en.wikipedia.org/wiki/Mario_Boy%C3%A9
+- 48. Javier Saviola — https://en.wikipedia.org/wiki/Javier_Saviola
+- 49. Pato Abbondanzieri — https://en.wikipedia.org/wiki/Roberto_Abbondanzieri
+- 50. G. Barros Schelotto — https://en.wikipedia.org/wiki/Guillermo_Barros_Schelotto
+- 51. Javier Mascherano — https://en.wikipedia.org/wiki/Javier_Mascherano
+- 52. Valentín Barco — https://en.wikipedia.org/wiki/Valent%C3%ADn_Barco
+- 53. Thierry Henry — https://en.wikipedia.org/wiki/Thierry_Henry
+- 54. Ricardo Gareca — https://en.wikipedia.org/wiki/Ricardo_Gareca
+- 55. Johan Neeskens — https://en.wikipedia.org/wiki/Johan_Neeskens
+- 56. Exequiel Zeballos — https://en.wikipedia.org/wiki/Exequiel_Zeballos
+- 57. Paulino Alcántara — https://en.wikipedia.org/wiki/Paulino_Alc%C3%A1ntara
+- 58. Rodrigo Palacio — https://en.wikipedia.org/wiki/Rodrigo_Palacio
+- 59. Evaristo de Macedo — https://en.wikipedia.org/wiki/Evaristo_(footballer)
+- 60. Andrés Iniesta — https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta
+- 61. Ernesto Grillo — https://en.wikipedia.org/wiki/Ernesto_Grillo
+- 62. Jordi Alba — https://en.wikipedia.org/wiki/Jordi_Alba
+- 63. Ernesto Lazzatti — https://en.wikipedia.org/wiki/Ernesto_Lazzatti
+- 64. Víctor Valdés — https://en.wikipedia.org/wiki/V%C3%ADctor_Vald%C3%A9s
+- 65. Wanchope Ábila — https://en.wikipedia.org/wiki/Ram%C3%B3n_%C3%81bila
+- 66. Andoni Zubizarreta — https://en.wikipedia.org/wiki/Andoni_Zubizarreta
+- 67. Claudio Caniggia — https://en.wikipedia.org/wiki/Claudio_Caniggia
+- 68. Luis Enrique — https://en.wikipedia.org/wiki/Luis_Enrique
+- 69. Francisco Sá — https://en.wikipedia.org/wiki/Francisco_S%C3%A1
+- 70. Hugo Gatti — https://en.wikipedia.org/wiki/Hugo_Gatti
+- 71. David Villa — https://en.wikipedia.org/wiki/David_Villa
+- 72. Carlos Izquierdoz — https://en.wikipedia.org/wiki/Carlos_Izquierdoz
+- 73. Josep Maria Fusté — https://en.wikipedia.org/wiki/Josep_Maria_Fust%C3%A9
+- 74. Jaime Sarlanga — https://en.wikipedia.org/wiki/Jaime_Sarlanga
+- 75. Patrick Kluivert — https://en.wikipedia.org/wiki/Patrick_Kluivert
+- 76. Nicolás Burdisso — https://en.wikipedia.org/wiki/Nicol%C3%A1s_Burdisso
+- 77. José Ramón Alexanko — https://en.wikipedia.org/wiki/Jos%C3%A9_Ram%C3%B3n_Alexanko
+- 78. Frank Fabra — https://en.wikipedia.org/wiki/Frank_Fabra
+- 79. Ter Stegen — https://en.wikipedia.org/wiki/Marc-Andr%C3%A9_ter_Stegen
+- 80. Carles Puyol — https://en.wikipedia.org/wiki/Carles_Puyol
+- 81. Domingo Tarasconi — https://es.wikipedia.org/wiki/Domingo_Tarasconi
+- 82. Joan Gamper — https://en.wikipedia.org/wiki/Joan_Gamper
+- 83. Navarro Montoya — https://en.wikipedia.org/wiki/Carlos_Navarro_Montoya
+- 84. Deco — https://en.wikipedia.org/wiki/Deco
+- 85. Sebastián Battaglia — https://en.wikipedia.org/wiki/Sebasti%C3%A1n_Battaglia
+- 86. Chus Pereda — https://en.wikipedia.org/wiki/Chus_Pereda
+- 87. Bernardo Gandulla — https://en.wikipedia.org/wiki/Bernardo_Gandulla
+- 88. Raphinha — https://en.wikipedia.org/wiki/Raphinha
+- 89. Agustín Rossi — https://en.wikipedia.org/wiki/Agust%C3%ADn_Rossi_(footballer)
+- 90. Óscar Córdoba — https://en.wikipedia.org/wiki/%C3%93scar_C%C3%B3rdoba
+- 91. Zlatan Ibrahimović — https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87
+- 92. Rodolfo Arruabarrena — https://en.wikipedia.org/wiki/Rodolfo_Arruabarrena
+- 93. Allan Simonsen — https://en.wikipedia.org/wiki/Allan_Simonsen
+- 94. Vicente Pernía — https://en.wikipedia.org/wiki/Vicente_Pern%C3%ADa
+- 95. Rafael Márquez — https://en.wikipedia.org/wiki/Rafael_M%C3%A1rquez
+- 96. Esteban Andrada — https://en.wikipedia.org/wiki/Esteban_Andrada
+- 97. Gavi — https://en.wikipedia.org/wiki/Gavi_(footballer)
+- 98. Mario Evaristo — https://en.wikipedia.org/wiki/Mario_Evaristo
+- 99. Estanislau Basora — https://en.wikipedia.org/wiki/Estanislau_Basora
+- 100. Lionel Messi — https://en.wikipedia.org/wiki/Lionel_Messi
+- 101. Severino Varela — https://en.wikipedia.org/wiki/Severino_Varela
+- 102. Hugo Sotil — https://en.wikipedia.org/wiki/Hugo_Sotil
+- 103. Equi Fernández — https://en.wikipedia.org/wiki/Equi_Fern%C3%A1ndez
+- 104. Franz Platko — https://en.wikipedia.org/wiki/Ferenc_Plattk%C3%B3
+- 105. Mauricio Serna — https://en.wikipedia.org/wiki/Mauricio_Serna
+- 106. Gheorghe Hagi — https://en.wikipedia.org/wiki/Gheorghe_Hagi
+- 107. Miguel Brindisi — https://en.wikipedia.org/wiki/Miguel_%C3%81ngel_Brindisi
+- 108. Cesc Fàbregas — https://en.wikipedia.org/wiki/Cesc_F%C3%A0bregas
+- 109. Cristian Medina — https://en.wikipedia.org/wiki/Cristian_Medina
+- 110. Antonio Rattín — https://en.wikipedia.org/wiki/Antonio_Ratt%C3%ADn
+- 111. Juliano Belletti — https://en.wikipedia.org/wiki/Juliano_Belletti
+- 112. Jorge Bermúdez — https://en.wikipedia.org/wiki/Jorge_Berm%C3%BAdez
+- 113. Joan Segarra — https://en.wikipedia.org/wiki/Joan_Segarra
+- 114. Pío Corcuera — https://en.wikipedia.org/wiki/P%C3%ADo_Corcuera
+- 115. Juan Carlos Heredia — https://en.wikipedia.org/wiki/Juan_Carlos_Heredia
+- 116. Ludovico Bidoglio — https://en.wikipedia.org/wiki/Ludovico_Bidoglio
+- 117. Ousmane Dembélé — https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9
+- 118. Alan Varela — https://en.wikipedia.org/wiki/Alan_Varela
+- 119. Henrik Larsson — https://en.wikipedia.org/wiki/Henrik_Larsson
+- 120. Johan Cruyff — https://en.wikipedia.org/wiki/Johan_Cruyff
+- 121. Carlos Tapia — https://en.wikipedia.org/wiki/Carlos_Daniel_Tapia
+- 122. Frenkie de Jong — https://en.wikipedia.org/wiki/Frenkie_de_Jong
+- 123. Matías Donnet — https://en.wikipedia.org/wiki/Mat%C3%ADas_Donnet
+- 124. Gabriel Milito — https://en.wikipedia.org/wiki/Gabriel_Milito
+- 125. Miguel Merentiel — https://en.wikipedia.org/wiki/Miguel_Merentiel
+- 126. Ramón Villaverde — https://en.wikipedia.org/wiki/Ram%C3%B3n_Alberto_Villaverde
+- 127. Eliseo Mouriño — https://en.wikipedia.org/wiki/Eliseo_Mouri%C3%B1o
+- 128. Migueli — https://en.wikipedia.org/wiki/Migueli
+- 129. Rolando Schiavi — https://en.wikipedia.org/wiki/Rolando_Schiavi
+- 130. Antonio Roma — https://en.wikipedia.org/wiki/Antonio_Roma
+- 131. Emili Sagi-Barba — https://en.wikipedia.org/wiki/Emili_Sagi-Barba
+- 132. Marcelo Trobbiani — https://en.wikipedia.org/wiki/Marcelo_Trobbiani
+- 133. Juan Pablo Sorín — https://en.wikipedia.org/wiki/Juan_Pablo_Sor%C3%ADn
+- 134. Luis Advíncula — https://en.wikipedia.org/wiki/Luis_Adv%C3%ADncula
+- 135. Ivan Rakitić — https://en.wikipedia.org/wiki/Ivan_Rakiti%C4%87
+- 136. Benítez Cáceres — https://en.wikipedia.org/wiki/Delf%C3%ADn_Ben%C3%ADtez_C%C3%A1ceres
+- 137. Quini — https://en.wikipedia.org/wiki/Quini
+- 138. Francisco Lombardo — https://en.wikipedia.org/wiki/Francisco_Lombardo
+- 139. Eulogio Martínez — https://en.wikipedia.org/wiki/Eulogio_Mart%C3%ADnez
+- 140. Rivaldo — https://en.wikipedia.org/wiki/Rivaldo
+- 141. Marcelo Delgado — https://en.wikipedia.org/wiki/Marcelo_Delgado
+- 142. Maxi López — https://en.wikipedia.org/wiki/Maxi_L%C3%B3pez
+- 143. Ander Herrera — https://en.wikipedia.org/wiki/Ander_Herrera
+- 144. Alexis Sánchez — https://en.wikipedia.org/wiki/Alexis_S%C3%A1nchez
+- 145. Diego Latorre — https://en.wikipedia.org/wiki/Diego_Latorre
+- 146. Miguel Ángel Nadal — https://en.wikipedia.org/wiki/Miguel_%C3%81ngel_Nadal
+- 147. Clemente Rodríguez — https://en.wikipedia.org/wiki/Clemente_Rodr%C3%ADguez
+- 148. Vicente Piera — https://en.wikipedia.org/wiki/Vicente_Piera
+- 149. Pablo Pérez — https://en.wikipedia.org/wiki/Pablo_P%C3%A9rez_(footballer,_born_1985)
+- 150. Silvio Marzolini — https://en.wikipedia.org/wiki/Silvio_Marzolini
+- 151. José Mari Bakero — https://en.wikipedia.org/wiki/Jos%C3%A9_Mari_Bakero
+- 152. Julio Musimessi — https://en.wikipedia.org/wiki/Julio_Musimessi
+- 153. Josep Seguer — https://en.wikipedia.org/wiki/Josep_Seguer
+- 154. Arico Suárez — https://en.wikipedia.org/wiki/Arico_Su%C3%A1rez
+- 155. Antoine Griezmann — https://en.wikipedia.org/wiki/Antoine_Griezmann
+- 156. Wilmar Barrios — https://en.wikipedia.org/wiki/Wilmar_Barrios
+- 157. Albert Ferrer — https://en.wikipedia.org/wiki/Albert_Ferrer
+- 158. Éver Banega — https://en.wikipedia.org/wiki/%C3%89ver_Banega
+- 159. Sergi Barjuán — https://en.wikipedia.org/wiki/Sergi_Barju%C3%A1n
+- 160. Ronald Koeman — https://en.wikipedia.org/wiki/Ronald_Koeman
+- 161. Juan Simón — https://en.wikipedia.org/wiki/Juan_Sim%C3%B3n
+- 162. Hans Krankl — https://en.wikipedia.org/wiki/Hans_Krankl
+- 163. Nahitan Nández — https://en.wikipedia.org/wiki/Nahitan_N%C3%A1ndez
+- 164. Philippe Coutinho — https://en.wikipedia.org/wiki/Philippe_Coutinho
+- 165. Antonio Angelillo — https://en.wikipedia.org/wiki/Antonio_Angelillo
+- 166. Ferran Olivella — https://en.wikipedia.org/wiki/Ferran_Olivella
+- 167. Neri Cardozo — https://en.wikipedia.org/wiki/Neri_Cardozo
+- 168. Phillip Cocu — https://en.wikipedia.org/wiki/Phillip_Cocu
+- 169. Osvaldo Potente — https://en.wikipedia.org/wiki/Osvaldo_Potente
+- 170. Francisco Varallo — https://en.wikipedia.org/wiki/Francisco_Varallo
+- 171. Ángel Arocha — https://en.wikipedia.org/wiki/%C3%81ngel_Arocha
+- 172. Alfredo Garasini — https://en.wikipedia.org/wiki/Alfredo_Garasini
+- 173. Ronald Araújo — https://en.wikipedia.org/wiki/Ronald_Ara%C3%BAjo
+- 174. Mauro Zárate — https://en.wikipedia.org/wiki/Mauro_Z%C3%A1rate
+- 175. Juan Manuel Asensi — https://en.wikipedia.org/wiki/Juan_Manuel_Asensi
+- 176. Diego Cagna — https://en.wikipedia.org/wiki/Diego_Cagna
+- 177. Frank de Boer — https://en.wikipedia.org/wiki/Frank_de_Boer
+- 178. José Sanfilippo — https://en.wikipedia.org/wiki/Jos%C3%A9_Sanfilippo
+- 179. Sígfrid Gràcia — https://en.wikipedia.org/wiki/S%C3%ADgfrid_Gr%C3%A0cia
+- 180. Hristo Stoichkov — https://en.wikipedia.org/wiki/Hristo_Stoichkov
+- 181. Agustín Orión — https://en.wikipedia.org/wiki/Agust%C3%ADn_Ori%C3%B3n
+- 182. Jules Koundé — https://en.wikipedia.org/wiki/Jules_Kound%C3%A9
+- 183. García Cambón — https://en.wikipedia.org/wiki/Carlos_Garc%C3%ADa_Camb%C3%B3n
+- 184. Marc Overmars — https://en.wikipedia.org/wiki/Marc_Overmars
+- 185. Carlos Mac Allister — https://en.wikipedia.org/wiki/Carlos_Mac_Allister
+- 186. Steve Archibald — https://en.wikipedia.org/wiki/Steve_Archibald
+- 187. Nicolás Blandi — https://en.wikipedia.org/wiki/Nicol%C3%A1s_Blandi
+- 188. Eric Abidal — https://en.wikipedia.org/wiki/Eric_Abidal
+- 189. Ramón Muttis — https://en.wikipedia.org/wiki/Ram%C3%B3n_Muttis
+- 190. Roberto Cherro — https://en.wikipedia.org/wiki/Roberto_Cherro
+- 191. Alejandro Balde — https://en.wikipedia.org/wiki/Alejandro_Balde
+- 192. Paulo Valentim — https://en.wikipedia.org/wiki/Paulo_Valentim
+- 193. Martí Vergés — https://en.wikipedia.org/wiki/Mart%C3%AD_Verg%C3%A9s
+- 194. Alberto Márcico — https://en.wikipedia.org/wiki/Alberto_M%C3%A1rcico
+- 195. Jack Greenwell — https://en.wikipedia.org/wiki/Jack_Greenwell
+- 196. Walter Erviti — https://en.wikipedia.org/wiki/Walter_Erviti
+- 197. Seydou Keita — https://en.wikipedia.org/wiki/Seydou_Keita
+- 198. Ernesto Mastrángelo — https://en.wikipedia.org/wiki/Ernesto_Mastr%C3%A1ngelo
+- 199. Lobo Carrasco — https://en.wikipedia.org/wiki/Lobo_Carrasco
+- 200. Juan Román Riquelme — https://en.wikipedia.org/wiki/Juan_Rom%C3%A1n_Riquelme
+- 201. Dani Osvaldo — https://en.wikipedia.org/wiki/Dani_Osvaldo
+- 202. Pau Cubarsí — https://en.wikipedia.org/wiki/Pau_Cubars%C3%AD
+- 203. Cristian Traverso — https://en.wikipedia.org/wiki/Cristian_Traverso
+- 204. Lilian Thuram — https://en.wikipedia.org/wiki/Lilian_Thuram
+- 205. Norberto Menéndez — https://en.wikipedia.org/wiki/Norberto_Men%C3%A9ndez
+- 206. José Antonio Zaldúa — https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Zald%C3%BAa
+- 207. Juan Yustrich — https://en.wikipedia.org/wiki/Juan_Yustrich
+- 208. Dani Olmo — https://en.wikipedia.org/wiki/Dani_Olmo
+- 209. Jorge Ribolzi — https://en.wikipedia.org/wiki/Jorge_Ribolzi
+- 210. Ladislao Kubala — https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Kubala
+- 211. Urruti — https://en.wikipedia.org/wiki/Javier_Urruticoechea
+- 212. Jonathan Calleri — https://en.wikipedia.org/wiki/Jonathan_Calleri
+- 213. Pedro Rodríguez — https://en.wikipedia.org/wiki/Pedro_(footballer,_born_1987)
+- 214. Pablo Ledesma — https://en.wikipedia.org/wiki/Pablo_Ledesma
+- 215. Ramón Torralba — https://en.wikipedia.org/wiki/Ram%C3%B3n_Torralba
+- 216. Juan Insaurralde — https://en.wikipedia.org/wiki/Juan_Manuel_Insaurralde
+- 217. Salvador Sadurní — https://en.wikipedia.org/wiki/Salvador_Sadurn%C3%AD
+- 218. Alberto González — https://en.wikipedia.org/wiki/Alberto_Mario_Gonz%C3%A1lez
+- 219. Fermín López — https://en.wikipedia.org/wiki/Ferm%C3%ADn_L%C3%B3pez
+- 220. Sergio Busquets — https://en.wikipedia.org/wiki/Sergio_Busquets
+- 221. Fabián Vargas — https://en.wikipedia.org/wiki/Fabi%C3%A1n_Vargas
+- 222. Thiago Alcântara — https://en.wikipedia.org/wiki/Thiago_Alc%C3%A2ntara
+- 223. Carlos Veglio — https://en.wikipedia.org/wiki/Carlos_Veglio
+- 224. Marcos Alonso Peña — https://en.wikipedia.org/wiki/Marcos_Alonso_(footballer,_born_1959)
+- 225. Mario Fortunato — https://en.wikipedia.org/wiki/Mario_Fortunato
+- 226. Bojan Krkić — https://en.wikipedia.org/wiki/Bojan_Krki%C4%87
+- 227. Cristian Lema — https://en.wikipedia.org/wiki/Cristian_Lema
+- 228. Ansu Fati — https://en.wikipedia.org/wiki/Ansu_Fati
+- 229. Mauro Boselli — https://en.wikipedia.org/wiki/Mauro_Boselli
+- 230. Josep Samitier — https://en.wikipedia.org/wiki/Josep_Samitier
+- 231. Joaquim Rifé — https://en.wikipedia.org/wiki/Joaquim_Rif%C3%A9
+- 232. Alfredo Rojas — https://en.wikipedia.org/wiki/Alfredo_Rojas_(Argentine_footballer)
+- 233. Gianluca Zambrotta — https://en.wikipedia.org/wiki/Gianluca_Zambrotta
+- 234. Kevin Zenón — https://en.wikipedia.org/wiki/Kevin_Zen%C3%B3n
+- 235. Guillermo Amor — https://en.wikipedia.org/wiki/Guillermo_Amor
+- 236. Alfredo Graciani — https://en.wikipedia.org/wiki/Alfredo_Graciani
+- 237. Samuel Umtiti — https://en.wikipedia.org/wiki/Samuel_Umtiti
+- 238. Lucas Viatri — https://en.wikipedia.org/wiki/Lucas_Viatri
+- 239. Domènec Balmanya — https://en.wikipedia.org/wiki/Dom%C3%A8nec_Balmanya
+- 240. Luisito Suárez — https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Spanish_footballer)
+- 241. Milton Giménez — https://en.wikipedia.org/wiki/Milton_Gim%C3%A9nez
+- 242. Jordi Cruyff — https://en.wikipedia.org/wiki/Jordi_Cruyff
+- 243. Juan Evaristo — https://en.wikipedia.org/wiki/Juan_Evaristo
+- 244. Francisco Gallego — https://en.wikipedia.org/wiki/Gallego_(footballer)
+- 245. Norberto Madurga — https://en.wikipedia.org/wiki/Norberto_Madurga
+- 246. Ernesto Valverde — https://en.wikipedia.org/wiki/Ernesto_Valverde
+- 247. Jorge Comas — https://en.wikipedia.org/wiki/Jorge_Comas_(footballer)
+- 248. Sergi Roberto — https://en.wikipedia.org/wiki/Sergi_Roberto
+- 249. Federico Insúa — https://en.wikipedia.org/wiki/Federico_Ins%C3%BAa
+- 250. Diego Maradona — https://en.wikipedia.org/wiki/Diego_Maradona
+- 251. Leonardo Balerdi — https://en.wikipedia.org/wiki/Leonardo_Balerdi
+- 252. Iván de la Peña — https://en.wikipedia.org/wiki/Iv%C3%A1n_de_la_Pe%C3%B1a
