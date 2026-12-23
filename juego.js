@@ -68,7 +68,7 @@ const S = (() => {
   const def = {
     gemas: E.inicial, avance: 0, parcial: null, sonido: true, regalo: 0,
     diario: { ultimo: '', racha: 0 }, bolsa: 0, extrasTotal: 0,
-    infinito: { n: 0, parcial: null }, bienvenida: false, capsHechos: [], figus: []
+    infinito: { n: 0, parcial: null }, bienvenida: false, capsHechos: [], figus: [], musica: true
   };
   for (const k in def) if (s[k] === undefined || s[k] === null && k !== 'parcial') s[k] = def[k];
   return s;
@@ -76,6 +76,14 @@ const S = (() => {
 // Figuritas de los niveles ya jugados (por si el progreso es anterior al álbum)
 for (let i = 0; i < Math.min(S.avance, NIV.length); i++) if (!S.figus.includes(i)) S.figus.push(i);
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- Música de fondo ----------
+// Suena desde el primer toque (los celulares no dejan sonar audio antes). «Sonido» apaga todo.
+function musicaSegunAjustes() {
+  if (!window.Musica) return;
+  if (S.musica && S.sonido) Musica.encender(); else Musica.apagar();
+}
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, musicaSegunAjustes, { once: true, capture: true }));
 
 // ---------- Utilidades de interfaz ----------
 function mostrar(id) { $$('.pantalla').forEach(p => p.classList.toggle('activa', p.id === id)); }
@@ -425,6 +433,7 @@ function ajustes() {
   modal({
     titulo: 'Ajustes',
     html: `<div class="ajuste"><span>Sonido</span><button class="btn chico" id="ajSonido">${S.sonido ? 'Activado' : 'Apagado'}</button></div>
+      <div class="ajuste"><span>Música</span><button class="btn chico" id="ajMusica">${S.musica ? 'Activada' : 'Apagada'}</button></div>
       <div class="ajuste"><span>Niveles completados</span><b>${S.avance} / ${NIV.length}</b></div>
       <div class="ajuste"><span>Partidos infinitos</span><b>${S.infinito.n}</b></div>
       <div class="ajuste"><span>Palabras extra encontradas</span><b>${S.extrasTotal}</b></div>`,
@@ -433,6 +442,12 @@ function ajustes() {
         S.sonido = !S.sonido; guardar();
         e.target.textContent = S.sonido ? 'Activado' : 'Apagado';
         sonar('ok');
+        musicaSegunAjustes();
+      };
+      c.querySelector('#ajMusica').onclick = e => {
+        S.musica = !S.musica; guardar();
+        e.target.textContent = S.musica ? 'Activada' : 'Apagada';
+        musicaSegunAjustes();
       };
     },
     botones: [
