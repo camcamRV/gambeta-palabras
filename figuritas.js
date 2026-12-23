@@ -76,7 +76,7 @@ function prenda(tema, nombre, dorsal, id) {
     <g filter="url(#sombra${id})"><g clip-path="url(#cam${id})">${tela(tema, id)}
       <path d="M63 50 Q75 62 87 50" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4"/></g>
       <path d="${CAMISETA}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/></g>
-    <text x="75" y="76" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="${tamN}" fill="${tinta}" letter-spacing="1">${esc(corto)}</text>
+    <text x="75" y="76" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="${tamN}" fill="${tinta}" letter-spacing="1"${corto.length > 9 ? ' textLength="62" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(corto)}</text>
     ${dorsal
       ? `<text x="75" y="134" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="40" fill="${tinta}" stroke="rgba(0,0,0,.3)" stroke-width="1">${esc(dorsal)}</text>`
       : `<path d="${ESTRELLA}" fill="${tinta}" opacity=".9"/>`}`;

@@ -118,3 +118,9 @@ test('próxima dorada', () => {
   assert.equal(Figurita.proximaDorada(10, L), 20);
   assert.equal(Figurita.proximaDorada(250, L), null);
 });
+
+test('los apellidos largos se ajustan al cuerpo de la camiseta', () => {
+  const espalda = (cam) => Figurita.camiseta(jugador({ cam }), 1).match(new RegExp(`<text [^>]*>${cam}</text>`))[0];
+  assert.ok(espalda('ARRUABARRENA').includes('textLength="62" lengthAdjust="spacingAndGlyphs"'));
+  assert.ok(!espalda('RIQUELME').includes('textLength'));
+});

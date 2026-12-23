@@ -92,3 +92,11 @@ test('épocas mezcladas', () => {
   }
   assert.ok(buenos >= 20, `solo ${buenos} bloques mezclan épocas`);
 });
+
+test('hay una camiseta por cada nivel', () => {
+  global.window = {};
+  require('../niveles.js');
+  const niveles = global.window.NIVELES;
+  delete global.window;
+  assert.equal(niveles.length, L.length);
+});

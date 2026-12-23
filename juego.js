@@ -22,7 +22,7 @@ T.sagas.forEach((saga, si) => saga.capitulos.forEach(c => CAPS.push({ ...c, si, 
 NIV.forEach((n, i) => { if (CAPS[n.k]) CAPS[n.k].niveles.push(i); });
 // ---------- Figuritas: una camiseta por nivel (camisetas.js) ----------
 const CAM = window.CAMISETAS || [];
-const figuSVG = i => Figurita.camiseta(CAM[i], i + 1);
+const figuSVG = i => CAM[i] ? Figurita.camiseta(CAM[i], i + 1) : '';
 const CLUB_NOMBRE = { boca: 'Boca Juniors', barca: 'FC Barcelona', ambos: 'Boca Juniors y FC Barcelona' };
 // Línea «faltan N niveles» para la próxima dorada (vacía si ya no quedan)
 function faltaDoradaHTML() {
@@ -281,7 +281,7 @@ function pintarAlbum() {
 // ---------- Álbum de figuritas ----------
 function pintarFiguritas() {
   const cont = $('#listaFigus');
-  $('#txtFigusAlbum').textContent = `${S.figus.length} / ${NIV.length}`;
+  $('#txtFigusAlbum').textContent = `${S.figus.filter(i => CAM[i]).length} / ${NIV.length}`;
   const tengo = new Set(S.figus);
   let html = '', tituloPrevio = '';
   Figurita.paginas(CAM).forEach(pag => {
@@ -301,6 +301,7 @@ function pintarFiguritas() {
 }
 function caraFigurita(i) {
   const j = CAM[i];
+  if (!j) return '';
   return `<div class="flip" role="button" tabindex="0" aria-label="Dar vuelta la figurita"><div class="cara frente">${figuSVG(i)}</div>` +
     `<div class="cara dorso"><small>Nº ${i + 1} · ${esc(CLUB_NOMBRE[j.c])}</small><h3>${esc(j.n)}</h3><p>${esc(j.pos)} · ${esc(j.pais)}<br>${esc(j.anios)}</p>` +
     `<p>${esc(j.dato)}</p>${j.dorada ? '<small class="leyenda">★ Leyenda</small>' : ''}<small class="pista-flip">Toca para dar vuelta</small></div></div>`;
@@ -315,6 +316,7 @@ function verFigurita(i) {
 }
 // Sobre que se abre al ganar una figurita
 const sobreHTML = i => {
+  if (!CAM[i]) return '';
   const oro = !!CAM[i].dorada;
   return `<div class="sobre-zona" data-i="${i}"><button class="sobre${oro ? ' dorado' : ''}" aria-label="Abrir sobre"><span class="sobre-solapa"></span><span class="sobre-txt">${oro ? '¡Figurita dorada!' : '¡Figurita nueva!'}<small>Toca para abrir</small></span></button></div>`;
 };
@@ -323,7 +325,7 @@ function activarSobre(c) {
   if (!z) return;
   z.querySelector('.sobre').onclick = () => {
     const i = +z.dataset.i;
-    if (CAM[i].dorada) { confeti(); sonar('nivel'); } else sonar('tema');
+    if (CAM[i]?.dorada) { confeti(); sonar('nivel'); } else sonar('tema');
     if (navigator.vibrate) navigator.vibrate(30);
     z.classList.add('abriendo');
     setTimeout(() => { z.innerHTML = caraFigurita(i); z.classList.add('abierta'); activarFlip(z); }, 450);
@@ -859,7 +861,7 @@ function finCampana(nivel) {
   S.avance = Math.max(S.avance, i + 1);
   S.parcial = null;
   S.gemas += E.porNivel;
-  const figuNueva = !S.figus.includes(i);
+  const figuNueva = !!CAM[i] && !S.figus.includes(i); // sin camiseta, no hay sobre
   if (figuNueva) S.figus.push(i);
   const sobre = figuNueva ? sobreHTML(i) : '';
   const falta = figuNueva && CAM[i].dorada ? '' : faltaDoradaHTML();

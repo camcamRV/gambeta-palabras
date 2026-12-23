@@ -24,7 +24,7 @@ Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol
 | `glosario.js` | Diccionario: definición de cada palabra del tema y su ilustración opcional. Cada semilla debe tener entrada |
 | `camisetas.js` | Figuritas: lista de 252 jugadores de Boca y Barça; cada 10 niveles una dorada |
 | `figuritas.js` | Dibuja las figuritas del álbum en SVG (camisetas de jugadores con nombre y número) |
-| `ilustraciones/` | Ilustraciones que compartieron (figuritas doradas y encabezados del mapa) |
+| `ilustraciones/` | Ilustraciones que compartieron (se ven en el Diccionario y en los encabezados del mapa) |
 | `escena.js` | Fondos ilustrados por saga (`boca`, `barca`, `cancha`, `dorada`) |
 | `juego.js` | Lógica del juego, la interfaz y la economía |
 | `sw.js`, `manifest.webmanifest`, `icono*` | App instalable (PWA) y modo sin conexión |
@@ -43,6 +43,7 @@ npm test               # revisa las camisetas y el álbum
 
 - Para cambiar una figurita, edita `camisetas.js` y corre `npm test`.
 - Después de editar `tema.js` (semillas o `palabrasTema`) hay que ejecutar **`npm run niveles`** y subir `niveles.js`.
+- Si cambian los niveles, camisetas.js debe tener el mismo largo (npm test lo comprueba).
 - En cada publicación, sube el número de `CACHE` en `sw.js` (`gambeta-v1` → `gambeta-v2`…).
 - Las semillas tienen de 4 a 9 letras. Si dan pocas palabras, el generador añade 1 o 2 letras a la rueda y lo avisa.
 - Las palabras bloqueadas o raras están en `herramientas/preparar-diccionario.js` (`BLOQUEADAS`).
