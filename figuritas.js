@@ -130,7 +130,7 @@ const CLUBES = [
 
 function paginas(lista) {
   const orden = lista.map((_, i) => i).sort((a, b) => lista[a].desde - lista[b].desde || a - b);
-  const todas = [{ titulo: 'Leyendas', sub: 'Figuritas doradas', items: orden.filter(i => lista[i].dorada) }];
+  const todas = [{ titulo: 'Leyendas', sub: 'Figuritas doradas', items: lista.map((_, i) => i).filter(i => lista[i].dorada) }];
   for (const club of CLUBES) {
     const delClub = orden.filter(i => !lista[i].dorada && club.clubes.includes(lista[i].c));
     EPOCAS.forEach((e, k) => {

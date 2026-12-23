@@ -91,7 +91,8 @@ test('páginas del álbum', () => {
   const paginas = Figurita.paginas(L);
   assert.equal(paginas[0].titulo, 'Leyendas');
   assert.equal(paginas[0].sub, 'Figuritas doradas');
-  assert.equal(paginas[0].items.length, 25);
+  // Leyendas: en orden de nivel (10, 20, … 250), para leerse como una escalera
+  assert.deepEqual(paginas[0].items, Array.from({ length: 25 }, (_, k) => k * 10 + 9));
   const todos = paginas.flatMap((p) => p.items).sort((a, b) => a - b);
   assert.deepEqual(todos, L.map((_, i) => i));
   const epocas = ['1940–1969', '1970–1989', '1990–2009', '2010–hoy'];
@@ -99,7 +100,7 @@ test('páginas del álbum', () => {
     ...['1905–1939', ...epocas].map((e) => `Boca Juniors ${e}`),
     ...['1899–1939', ...epocas].map((e) => `FC Barcelona ${e}`)
   ]);
-  for (const p of paginas) {
+  for (const p of paginas.slice(1)) {
     assert.ok(p.items.length > 0, p.titulo);
     const orden = [...p.items].sort((a, b) => L[a].desde - L[b].desde || a - b);
     assert.deepEqual(p.items, orden, `${p.titulo} ${p.sub}`);
