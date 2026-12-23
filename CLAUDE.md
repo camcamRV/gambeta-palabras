@@ -25,7 +25,7 @@ Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol
 | `camisetas.js` | Figuritas: lista de 252 jugadores de Boca y Barça; cada 10 niveles una dorada |
 | `figuritas.js` | Dibuja las figuritas del álbum en SVG (camisetas de jugadores con nombre y número) |
 | `ilustraciones/` | Ilustraciones que compartieron (se ven en el Diccionario y en los encabezados del mapa) |
-| `musica.js` | Música de fondo tranquila generada con Web Audio (sin archivos); se apaga en Ajustes |
+| `musica.js` | Música de fondo alegre generada con Web Audio (sin archivos); se apaga en Ajustes |
 | `escena.js` | Fondos ilustrados por saga (`boca`, `barca`, `cancha`, `dorada`) |
 | `juego.js` | Lógica del juego, la interfaz y la economía |
 | `sw.js`, `manifest.webmanifest`, `icono*` | App instalable (PWA) y modo sin conexión |
