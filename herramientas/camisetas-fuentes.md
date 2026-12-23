@@ -264,11 +264,11 @@ Datos que **no** se confirmaron en la página citada (hechos muy conocidos, saca
 - 237. Samuel Umtiti — https://en.wikipedia.org/wiki/Samuel_Umtiti
 - 238. Lucas Viatri — https://en.wikipedia.org/wiki/Lucas_Viatri
 - 239. Domènec Balmanya — https://en.wikipedia.org/wiki/Dom%C3%A8nec_Balmanya
-- 240. Luisito Suárez — https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Spanish_footballer)
+- 240. Luisito Suárez — https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Spanish_footballer) (club y posición). Años: debut con el FC Barcelona el 2 de mayo de 1954 según la ficha del jugador del FC Barcelona, señalada en la revisión; la ficha de Wikipedia dice 1955-61.
 - 241. Milton Giménez — https://en.wikipedia.org/wiki/Milton_Gim%C3%A9nez
 - 242. Jordi Cruyff — https://en.wikipedia.org/wiki/Jordi_Cruyff
 - 243. Juan Evaristo — https://en.wikipedia.org/wiki/Juan_Evaristo
-- 244. Francisco Gallego — https://en.wikipedia.org/wiki/Gallego_(footballer)
+- 244. Gallego (Francisco Fernández Rodríguez) — https://en.wikipedia.org/wiki/Gallego_(footballer)
 - 245. Norberto Madurga — https://en.wikipedia.org/wiki/Norberto_Madurga
 - 246. Ernesto Valverde — https://en.wikipedia.org/wiki/Ernesto_Valverde
 - 247. Jorge Comas — https://en.wikipedia.org/wiki/Jorge_Comas_(footballer)

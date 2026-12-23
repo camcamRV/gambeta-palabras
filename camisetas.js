@@ -4,7 +4,7 @@
 //  Las de los niveles 10, 20, 30… 250 son las doradas («Leyendas»).
 //  Club y años salen de la ficha de Wikipedia de cada jugador; la fuente de cada uno
 //  está en herramientas/camisetas-fuentes.md, junto con la lista de datos que no se
-//  pudieron confirmar en esa página. Si cambias un dato, comprobalo antes: es peor
+//  pudieron confirmar en esa página. Si cambias un dato, compruébalo antes: es peor
 //  un dato falso que uno menos.
 //
 //  Formato de cada jugador:
@@ -17,7 +17,7 @@
 //    anios  años en el club (con los dos períodos si jugó en ambos)
 //    pos    posición · pais: país · dato: una frase corta y verificable (hasta 140 letras)
 //    dorada true solo en las Leyendas
-//  Después de editar, corré «npm test» para validar la lista.
+//  Después de editar, ejecuta «npm test» para validar la lista.
 // =====================================================================
 (function (r) {
 const CAMISETAS = [
@@ -51,7 +51,7 @@ const CAMISETAS = [
   { n: "Cristian Pavón", c: "boca", num: 7, desde: 2014, anios: "2014-22", pos: "Puntero", pais: "Argentina", dato: "Jugó el Mundial 2018 con Argentina. Llegó a Boca desde Talleres de Córdoba." },
   { n: "Ronaldo Nazário", cam: "RONALDO", c: "barca", num: 9, desde: 1996, anios: "1996-97", pos: "Delantero", pais: "Brasil", dato: "Le dicen «el Fenómeno». Jugó una sola temporada en el Barça." },
   { n: "Pedro Calomino", c: "boca", desde: 1911, anios: "1911-13, 1915-24", pos: "Puntero derecho", pais: "Argentina", dato: "Considerado el primer ídolo de Boca. Se dice que inventó la bicicleta, pasar el pie por encima de la pelota." },
-  { n: "Gary Lineker", c: "barca", desde: 1986, anios: "1986-89", pos: "Delantero", pais: "Inglaterra", dato: "Fue el goleador del Mundial 1986. Hoy es periodista de televisión." },
+  { n: "Gary Lineker", c: "barca", desde: 1986, anios: "1986-89", pos: "Delantero", pais: "Inglaterra", dato: "Fue el goleador del Mundial 1986. Después fue presentador de televisión." },
   { n: "Fernando Gago", c: "boca", desde: 2004, anios: "2004-06, 2013-19", pos: "Mediocampista", pais: "Argentina", dato: "Surgió en las inferiores de Boca, jugó en el Real Madrid y después fue DT de Boca." },
   { n: "Carlos Tevez", c: "boca", num: 10, desde: 2001, anios: "2001-04, 2015-16, 2018-21", pos: "Delantero", pais: "Argentina", dato: "Surgió de las inferiores de Boca y ganó la Copa Libertadores 2003. Le dicen «el Apache».", dorada: true },
   // ---- Niveles 31 a 40 ----
@@ -140,7 +140,7 @@ const CAMISETAS = [
   { n: "Gheorghe Hagi", c: "barca", desde: 1994, anios: "1994-96", pos: "Mediocampista", pais: "Rumania", dato: "Uno de los mejores jugadores de los años ochenta y noventa. Hoy es DT de Rumania." },
   { n: "Miguel Brindisi", c: "boca", desde: 1981, anios: "1981-83", pos: "Mediocampista", pais: "Argentina", dato: "Jugó el Mundial 1974 con Argentina y fue campeón con Boca en 1981, junto a Maradona." },
   { n: "Cesc Fàbregas", c: "barca", num: 4, desde: 2011, anios: "2011-14", pos: "Mediocampista", pais: "España", dato: "Se fue de La Masía al Arsenal a los 16 años y volvió al Barça ya consagrado." },
-  { n: "Cristian Medina", c: "boca", desde: 2020, anios: "2020-25", pos: "Mediocampista", pais: "Argentina", dato: "Surgió en las inferiores de Boca y después pasó al Botafogo de Brasil." },
+  { n: "Cristian Medina", c: "boca", desde: 2020, anios: "2020-25", pos: "Mediocampista", pais: "Argentina", dato: "Surgió en las inferiores de Boca, pasó a Estudiantes y después al Botafogo de Brasil." },
   { n: "Antonio Rattín", c: "boca", desde: 1956, anios: "1956-70", pos: "Mediocampista", pais: "Argentina", dato: "Boca fue el único club de su carrera. Fue capitán de Argentina en el Mundial 1966.", dorada: true },
   // ---- Niveles 111 a 120 ----
   { n: "Juliano Belletti", c: "barca", desde: 2004, anios: "2004-07", pos: "Lateral derecho", pais: "Brasil", dato: "Hizo el gol del triunfo en la final de la Champions League 2006." },
@@ -235,7 +235,7 @@ const CAMISETAS = [
   { n: "Paulo Valentim", c: "boca", desde: 1960, anios: "1960-65", pos: "Delantero", pais: "Brasil", dato: "Delantero brasileño que jugó en clubes de Brasil, Argentina y México." },
   { n: "Martí Vergés", c: "barca", desde: 1956, anios: "1956-66", pos: "Mediocampista", pais: "España", dato: "Jugó el Mundial 1962 con la selección de España." },
   { n: "Alberto Márcico", c: "boca", desde: 1992, anios: "1992-95", pos: "Mediocampista", pais: "Argentina", dato: "Jugó en Ferro, en el Toulouse de Francia, en Boca y en Gimnasia de La Plata." },
-  { n: "Jack Greenwell", c: "barca", desde: 1912, anios: "1912-16", pos: "Mediocampista", pais: "Inglaterra", dato: "Es el entrenador que más temporadas seguidas dirigió al Barça: diez." },
+  { n: "Jack Greenwell", c: "barca", desde: 1912, anios: "1912-16", pos: "Mediocampista", pais: "Inglaterra", dato: "Es el entrenador con más años al frente del Barça." },
   { n: "Walter Erviti", c: "boca", desde: 2011, anios: "2011-13", pos: "Mediocampista", pais: "Argentina", dato: "Nació en Mar del Plata y fue campeón con San Lorenzo en 2001." },
   { n: "Seydou Keita", c: "barca", desde: 2008, anios: "2008-12", pos: "Mediocampista", pais: "Malí", dato: "Es el jugador con más partidos y más goles en la historia de la selección de Malí." },
   { n: "Ernesto Mastrángelo", c: "boca", desde: 1976, anios: "1976-81", pos: "Delantero", pais: "Argentina", dato: "Le decían «Héber». Jugó en River y en Boca." },
@@ -284,12 +284,12 @@ const CAMISETAS = [
   { n: "Samuel Umtiti", c: "barca", desde: 2016, anios: "2016-23", pos: "Defensor central", pais: "Francia", dato: "Campeón del mundo con Francia en 2018. Nació en Camerún." },
   { n: "Lucas Viatri", c: "boca", desde: 2007, anios: "2007-14", pos: "Delantero", pais: "Argentina", dato: "Surgió en las inferiores de Boca y jugó para la selección argentina." },
   { n: "Domènec Balmanya", c: "barca", desde: 1935, anios: "1935-37, 1941-44", pos: "Mediocampista", pais: "España", dato: "Después fue DT del Barça y ganó la Copa en 1957." },
-  { n: "Luisito Suárez", c: "barca", desde: 1955, anios: "1955-61", pos: "Mediocampista", pais: "España", dato: "Ganó el Balón de Oro de 1960 jugando en el Barça. Nació en La Coruña.", dorada: true },
+  { n: "Luisito Suárez", c: "barca", desde: 1954, anios: "1954-61", pos: "Mediocampista", pais: "España", dato: "Ganó el Balón de Oro de 1960 jugando en el Barça. Nació en La Coruña.", dorada: true },
   // ---- Niveles 241 a 250 ----
   { n: "Milton Giménez", c: "boca", desde: 2024, anios: "desde 2024", pos: "Delantero", pais: "Argentina", dato: "Empezó su carrera en Atlanta y llegó a Boca en 2024." },
   { n: "Jordi Cruyff", cam: "JORDI", c: "barca", desde: 1994, anios: "1994-96", pos: "Mediocampista", pais: "Países Bajos", dato: "Es hijo de Johan Cruyff, que era su entrenador en el Barça." },
   { n: "Juan Evaristo", c: "boca", desde: 1931, anios: "1931-32", pos: "Mediocampista", pais: "Argentina", dato: "Con su hermano Mario fueron los primeros hermanos en jugar una final del Mundial, en 1930." },
-  { n: "Francisco Gallego", cam: "GALLEGO", c: "barca", desde: 1965, anios: "1965-75", pos: "Defensor central", pais: "España", dato: "Le decían «Gallego», aunque nació en Puerto Real, Cádiz." },
+  { n: "Gallego", c: "barca", desde: 1965, anios: "1965-75", pos: "Defensor central", pais: "España", dato: "Le decían «Gallego», aunque nació en Puerto Real, Cádiz." },
   { n: "Norberto Madurga", c: "boca", desde: 1966, anios: "1966-71", pos: "Mediocampista", pais: "Argentina", dato: "Le dicen «Muñeco». Uno de los jugadores más destacados de Boca en los años sesenta." },
   { n: "Ernesto Valverde", c: "barca", desde: 1988, anios: "1988-90", pos: "Delantero", pais: "España", dato: "Años después volvió al Barça como entrenador y ganó dos Ligas." },
   { n: "Jorge Comas", c: "boca", desde: 1986, anios: "1986-89", pos: "Delantero", pais: "Argentina", dato: "Jugó los Juegos Olímpicos de Seúl 1988 con la selección argentina." },
