@@ -21,13 +21,15 @@ Temática: **Boca Juniors**, **FC Barcelona** y **términos técnicos de fútbol
 | `motor.js` | Normalización, generador de crucigramas y de niveles (lo usan Node y el navegador) |
 | `diccionario.js` | Unas 25.000 palabras españolas comunes, ordenadas por frecuencia (generado) |
 | `niveles.js` | Unos 250 niveles precalculados con su crucigrama (generado desde `tema.js`) |
-| `glosario.js` | **Diccionario y figuritas**: definición de cada palabra del tema y el dibujo de su figurita. Cada semilla debe tener entrada |
-| `figuritas.js` | Dibuja las figuritas del álbum en SVG (camisetas con nombre y número, íconos) |
+| `glosario.js` | Diccionario: definición de cada palabra del tema y su ilustración opcional. Cada semilla debe tener entrada |
+| `camisetas.js` | Figuritas: lista de 252 jugadores de Boca y Barça; cada 10 niveles una dorada |
+| `figuritas.js` | Dibuja las figuritas del álbum en SVG (camisetas de jugadores con nombre y número) |
 | `ilustraciones/` | Ilustraciones que compartieron (figuritas doradas y encabezados del mapa) |
 | `escena.js` | Fondos ilustrados por saga (`boca`, `barca`, `cancha`, `dorada`) |
 | `juego.js` | Lógica del juego, la interfaz y la economía |
 | `sw.js`, `manifest.webmanifest`, `icono*` | App instalable (PWA) y modo sin conexión |
 | `herramientas/` | Scripts de Node: diccionario, niveles y servidor local |
+| `pruebas/` | Pruebas automáticas (`npm test`) |
 
 ## Comandos
 
@@ -36,8 +38,10 @@ npm install            # solo hace falta para regenerar el diccionario
 npm run diccionario    # vuelve a crear diccionario.js (descarga la lista de frecuencias de GitHub)
 npm run niveles        # vuelve a crear niveles.js a partir de tema.js (añade --detalle para ver cada nivel)
 npm run servir         # http://localhost:8080 para probar
+npm test               # revisa las camisetas y el álbum
 ```
 
+- Para cambiar una figurita, edita `camisetas.js` y corre `npm test`.
 - Después de editar `tema.js` (semillas o `palabrasTema`) hay que ejecutar **`npm run niveles`** y subir `niveles.js`.
 - En cada publicación, sube el número de `CACHE` en `sw.js` (`gambeta-v1` → `gambeta-v2`…).
 - Las semillas tienen de 4 a 9 letras. Si dan pocas palabras, el generador añade 1 o 2 letras a la rueda y lo avisa.
