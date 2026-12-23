@@ -20,12 +20,17 @@ const GEMA = '<i class="gema"></i>';
 const CAPS = [];
 T.sagas.forEach((saga, si) => saga.capitulos.forEach(c => CAPS.push({ ...c, si, saga, niveles: [] })));
 NIV.forEach((n, i) => { if (CAPS[n.k]) CAPS[n.k].niveles.push(i); });
-// ---------- Figuritas: una por nivel (la palabra semilla) ----------
-const FIGUS = NIV.map((n, i) => {
-  const g = GLOS.get(n.w) || { t: n.w.charAt(0) + n.w.slice(1).toLowerCase(), d: '', c: 'futbol', k: 'pelota' };
-  return { i, g, tema: g.c === 'especial' ? 'especial' : (T.sagas[n.s] || {}).escena || 'dorada' };
-});
-const figuSVG = i => Figurita.svg({ ...FIGUS[i].g, foto: (T.dedicatoria || {}).foto }, FIGUS[i].tema, i + 1);
+// ---------- Figuritas: una camiseta por nivel (camisetas.js) ----------
+const CAM = window.CAMISETAS || [];
+const figuSVG = i => Figurita.camiseta(CAM[i], i + 1);
+const CLUB_NOMBRE = { boca: 'Boca Juniors', barca: 'FC Barcelona', ambos: 'Boca Juniors y FC Barcelona' };
+// Línea «faltan N niveles» para la próxima dorada (vacía si ya no quedan)
+function faltaDoradaHTML() {
+  const p = Figurita.proximaDorada(S.avance, CAM);
+  if (p === null) return '';
+  const n = p - S.avance;
+  return `<small class="ayuda">${n === 1 ? 'Falta 1 nivel' : `Faltan ${n} niveles`} para la próxima figurita dorada</small>`;
+}
 const TEMA_PALABRAS = [...new Set([
   ...String(T.palabrasTema || '').split(/\s+/),
   ...CAPS.flatMap(c => String(c.semillas || '').split(/\s+/))
@@ -247,6 +252,9 @@ function pintarMapa() {
     });
     cont.appendChild(div);
   });
+  const nota = $('#notaDorada');
+  nota.innerHTML = faltaDoradaHTML();
+  nota.hidden = !nota.innerHTML;
   pintarGemas();
   mostrar('mapa');
   const act = cont.querySelector('.bn.actual');
@@ -275,16 +283,15 @@ function pintarFiguritas() {
   const cont = $('#listaFigus');
   $('#txtFigusAlbum').textContent = `${S.figus.length} / ${NIV.length}`;
   const tengo = new Set(S.figus);
-  let html = '', sagaPrevia = -1;
-  CAPS.forEach(c => {
-    if (!c.niveles.length) return;
-    if (c.si !== sagaPrevia) { sagaPrevia = c.si; html += `<div class="saga-titulo chico"><span>${esc(c.saga.nombre)}</span></div>`; }
-    const n = c.niveles.filter(i => tengo.has(i)).length;
-    html += `<div class="pagina"><div class="cap-cab"><div><b>${esc(c.titulo)}</b><small>${esc(c.subtitulo || '')}</small></div><span class="prog">${n}/${c.niveles.length}</span></div><div class="grilla-figus">`;
-    c.niveles.forEach(i => {
+  let html = '', tituloPrevio = '';
+  Figurita.paginas(CAM).forEach(pag => {
+    if (pag.titulo !== tituloPrevio) { tituloPrevio = pag.titulo; html += `<div class="saga-titulo chico"><span>${esc(pag.titulo)}</span></div>`; }
+    const n = pag.items.filter(i => tengo.has(i)).length;
+    html += `<div class="pagina"><div class="cap-cab"><div><b>${esc(pag.titulo)}</b><small>${esc(pag.sub)}</small></div><span class="prog">${n}/${pag.items.length}</span></div><div class="grilla-figus">`;
+    pag.items.forEach(i => {
       html += tengo.has(i)
-        ? `<button class="figu" data-i="${i}" aria-label="Figurita ${i + 1}: ${esc(FIGUS[i].g.t)}">${figuSVG(i)}</button>`
-        : `<div class="figu vacia"><span>${i + 1}</span></div>`;
+        ? `<button class="figu" data-i="${i}" aria-label="Figurita ${i + 1}: ${esc(CAM[i].n)}">${figuSVG(i)}</button>`
+        : `<div class="figu vacia${CAM[i].dorada ? ' oro' : ''}"><span>Nivel ${i + 1}</span></div>`;
     });
     html += '</div></div>';
   });
@@ -293,28 +300,33 @@ function pintarFiguritas() {
   mostrar('figuritas');
 }
 function caraFigurita(i) {
-  const f = FIGUS[i], cap = CAPS[NIV[i].k] || {};
+  const j = CAM[i];
   return `<div class="flip" role="button" tabindex="0" aria-label="Dar vuelta la figurita"><div class="cara frente">${figuSVG(i)}</div>` +
-    `<div class="cara dorso"><small>Nº ${i + 1} · ${esc(cap.titulo || '')}</small><h3>${esc(f.g.t)}</h3><p>${esc(f.g.d)}</p><small class="pista-flip">Toca para dar vuelta</small></div></div>`;
+    `<div class="cara dorso"><small>Nº ${i + 1} · ${esc(CLUB_NOMBRE[j.c])}</small><h3>${esc(j.n)}</h3><p>${esc(j.pos)} · ${esc(j.pais)}<br>${esc(j.anios)}</p>` +
+    `<p>${esc(j.dato)}</p>${j.dorada ? '<small class="leyenda">★ Leyenda</small>' : ''}<small class="pista-flip">Toca para dar vuelta</small></div></div>`;
 }
 function activarFlip(c) {
   const f = c.querySelector('.flip');
   if (f) f.onclick = () => { sonar('clic'); f.classList.toggle('girada'); };
 }
 function verFigurita(i) {
-  modal({ titulo: '', html: caraFigurita(i) + '<small class="ayuda">Toca la figurita para leer qué significa</small>', alAbrir: activarFlip,
+  modal({ titulo: '', html: caraFigurita(i) + '<small class="ayuda">Toca la figurita para ver su historia</small>', alAbrir: activarFlip,
     botones: [{ txt: 'Cerrar', clase: 'oro' }] });
 }
 // Sobre que se abre al ganar una figurita
-const sobreHTML = i => `<div class="sobre-zona" data-i="${i}"><button class="sobre" aria-label="Abrir sobre"><span class="sobre-solapa"></span><span class="sobre-txt">¡Figurita nueva!<small>Toca para abrir</small></span></button></div>`;
+const sobreHTML = i => {
+  const oro = !!CAM[i].dorada;
+  return `<div class="sobre-zona" data-i="${i}"><button class="sobre${oro ? ' dorado' : ''}" aria-label="Abrir sobre"><span class="sobre-solapa"></span><span class="sobre-txt">${oro ? '¡Figurita dorada!' : '¡Figurita nueva!'}<small>Toca para abrir</small></span></button></div>`;
+};
 function activarSobre(c) {
   const z = c.querySelector('.sobre-zona');
   if (!z) return;
   z.querySelector('.sobre').onclick = () => {
-    sonar('tema');
+    const i = +z.dataset.i;
+    if (CAM[i].dorada) { confeti(); sonar('nivel'); } else sonar('tema');
     if (navigator.vibrate) navigator.vibrate(30);
     z.classList.add('abriendo');
-    setTimeout(() => { z.innerHTML = caraFigurita(+z.dataset.i); z.classList.add('abierta'); activarFlip(z); }, 450);
+    setTimeout(() => { z.innerHTML = caraFigurita(i); z.classList.add('abierta'); activarFlip(z); }, 450);
   };
 }
 
@@ -343,7 +355,7 @@ $('#btnEstrella').onclick = () => {
     titulo: ok ? `⭐ ${g.t}` : '⭐ Palabra estrella',
     html: ok
       ? `<div class="dato">${esc(g.d)}</div><small class="ayuda">Es la palabra del capítulo «${esc(L.cap.titulo)}». Las demás palabras se forman con sus letras.</small>`
-      : `<div class="dato"><b>Pista:</b> ${esc(ocultarEn(g.d, w))}</div><small class="ayuda">Tiene ${w.length} letras y es la palabra del capítulo «${esc(L.cap.titulo)}». Encuéntrala para ganar su figurita.</small>`,
+      : `<div class="dato"><b>Pista:</b> ${esc(ocultarEn(g.d, w))}</div><small class="ayuda">Tiene ${w.length} letras y es la palabra del capítulo «${esc(L.cap.titulo)}». Encuéntrala para completar el nivel.</small>`,
     botones: [{ txt: 'Seguir jugando', clase: 'oro' }]
   });
 };
@@ -437,7 +449,7 @@ function comoJugar() {
       '• Las palabras que no están en el crucigrama son extra: te dan gemas.\n' +
       `• Lamparita (${E.pista}): muestra una letra al azar.\n` +
       `• Martillo (${E.martillo}): toca la casilla que quieras revelar.\n` +
-      '• Cada nivel completado te da un sobre con una figurita para tu álbum.\n' +
+      '• Cada nivel completado te da un sobre con una camiseta para tu álbum. Cada 10 niveles, una figurita dorada de una leyenda.\n' +
       `• W: cada ${E.extrasParaPremio} palabras extra ganas ${E.porPremioExtras} gemas.\n` +
       '• 📖 Diccionario: explica las palabras de fútbol, de Boca y del Barça.\n' +
       `• Regalo gratis cada ${E.regaloMinutos} minutos y premio por cada día que juegues.\n` +
@@ -849,6 +861,7 @@ function finCampana(nivel) {
   const figuNueva = !S.figus.includes(i);
   if (figuNueva) S.figus.push(i);
   const sobre = figuNueva ? sobreHTML(i) : '';
+  const falta = figuNueva && CAM[i].dorada ? '' : faltaDoradaHTML();
   const k = NIV[i].k, cap = CAPS[k];
   const cierraCap = cap && cap.niveles[cap.niveles.length - 1] === i && !S.capsHechos.includes(k);
   if (cierraCap) { S.capsHechos.push(k); S.gemas += E.porCapitulo; }
@@ -857,14 +870,14 @@ function finCampana(nivel) {
   const terminado = S.avance >= NIV.length;
   const seguir = () => terminado ? abrirFinal(true) : abrirNivel(S.avance);
   if (!cierraCap) {
-    modal({ titulo: '¡Nivel completado!', html: premioHTML(E.porNivel) + sobre, alAbrir: activarSobre,
+    modal({ titulo: '¡Nivel completado!', html: premioHTML(E.porNivel) + sobre + falta, alAbrir: activarSobre,
       botones: [{ txt: terminado ? 'Continuar' : 'Siguiente nivel', clase: 'oro', fn: seguir }, { txt: 'Ver álbum', fn: pintarFiguritas }] });
     return;
   }
   confeti();
   modal({
     titulo: '¡Capítulo completado!',
-    html: `<b>${esc(cap.titulo)}</b>\n${premioHTML(E.porNivel + E.porCapitulo)}${sobre}<div class="dato">📖 <b>Dato desbloqueado</b>\n${esc(cap.dato || '')}</div>`,
+    html: `<b>${esc(cap.titulo)}</b>\n${premioHTML(E.porNivel + E.porCapitulo)}${sobre}<div class="dato">📖 <b>Dato desbloqueado</b>\n${esc(cap.dato || '')}</div>${falta}`,
     alAbrir: activarSobre,
     botones: [{ txt: terminado ? 'Continuar' : 'Siguiente capítulo', clase: 'oro', fn: seguir }, { txt: 'Ver álbum', fn: pintarFiguritas }]
   });
@@ -961,7 +974,9 @@ function sonar(tipo) {
 }
 
 // ---------- Confeti ----------
+let cuadroConfeti = 0;
 function confeti() {
+  cancelAnimationFrame(cuadroConfeti);
   const cv = $('#confeti'), ctx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight; cv.style.display = 'block';
   const colores = ['#f6dc93', '#e2b85a', '#1d3a85', '#ffffff', '#a50044', '#39c34f'];
@@ -979,7 +994,7 @@ function confeti() {
       ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
       ctx.restore();
     }
-    if (t - t0 < 5000) requestAnimationFrame(cuadro);
+    if (t - t0 < 5000) cuadroConfeti = requestAnimationFrame(cuadro);
     else { ctx.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; }
   })(t0);
 }
